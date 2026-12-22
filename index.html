@@ -62,6 +62,7 @@ nav a:hover{text-decoration:underline}
 .t-Fellowship{background:#e8f0fb;color:#1d5fa8}.t-Boards{background:#fdeae3;color:#b33f16}.t-ITE{background:#ddf8ee;color:#16704f}.t-Hospitalist{background:#f1eafa;color:#5d3a93}.t-Everyone{background:#ececf4;color:#3b3f63}
 .est{font-size:12px;color:var(--org);font-weight:bold}
 .subs{margin:14px 0;padding:14px 16px;background:#13216a;color:#fff;border-left:5px solid var(--blue);font-size:14px}
+.subs .alt{margin:10px 0 0;font-size:13px}.subs .alt a{color:#9fc8f5}
 .subs .btn2{background:#fff;color:#1a1f3d;border-color:var(--blue)}
 .subs p{margin:4px 0 8px}
 .btn2{display:inline-block;margin:2px 8px 2px 0;padding:9px 16px;border:2px solid var(--mint);border-radius:22px;text-decoration:none;color:var(--ink);font-weight:bold;background:var(--bg)}
@@ -77,9 +78,10 @@ nav a:hover{text-decoration:underline}
   <p class="note">Dates marked <span class="est">Estimate</span> are based on the official dates for the class ahead of us (2027 ERAS season, 2027 ABIM exam). Our dates are not posted yet. I'll update them when they are.</p>
   <div class="subs">
     <b>Add dates to your phone calendar</b>
-    <p>Add the fellowship, ABIM and ITE dates to your calendar. They update when I update them.</p>
-    <a class="btn2" href="webcal://hfh-im28.github.io/im28.ics">iPhone</a>
+    <p>Adds 10 key fellowship, ABIM and ITE dates as one-day events. They update when I update them.</p>
+    <a class="btn2" href="webcal://hfh-im28.github.io/im28.ics">iPhone/Mac Calendar</a>
     <a class="btn2" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fhfh-im28.github.io%2Fim28.ics" target="_blank" rel="noopener">Google Calendar</a>
+    <p class="alt">Nothing happened on iPhone? <a href="https://hfh-im28.github.io/im28.ics">Tap here in Safari</a> and choose Add All. This copy will not update by itself.</p>
   </div>
   <div class="filters" role="group" aria-label="Filter dates">
     <button aria-pressed="true" data-f="All">All</button>
@@ -306,18 +308,18 @@ const D=[
  {id:"lor",e:"2027-03-31",c:[["2027-02-01","Ask for letters of recommendation"]],d:"2027-02-01",when:"Feb - Mar 2027",cat:"Fellowship",what:"Ask for letters of recommendation",det:"Give writers 2-3 months so letters are uploaded before July 1.",est:false},
  {id:"token",c:[["2027-06-05","ERAS token released"]],d:"2027-06-05",when:"Jun 5, 2027",cat:"Fellowship",what:"ERAS token released (EFDO)",det:"$185, non-refundable. Get it early and start your application.",est:true},
  {id:"eras-open",c:[["2027-07-01","Submit ERAS today, 9 a.m. ET"]],d:"2027-07-01",when:"Jul 1, 2027",cat:"Fellowship",what:"ERAS July cycle opens for submissions",det:"9:00 a.m. ET. Submit <u>on day one</u>.",html:1,est:true},
- {id:"review",c:[["2027-07-15","Fellowship programs start reviewing"]],d:"2027-07-15",when:"Jul 15, 2027",cat:"Fellowship",what:"Programs start reviewing applications",det:"9:00 a.m. ET.",est:true},
+ {id:"review",skip:1,c:[["2027-07-15","Fellowship programs start reviewing"]],d:"2027-07-15",when:"Jul 15, 2027",cat:"Fellowship",what:"Programs start reviewing applications",det:"9:00 a.m. ET.",est:true},
  {id:"ite",e:"2027-09-04",c:[["2027-08-13","ITE window opens"]],d:"2027-08-13",when:"Aug 13 - Sep 4, 2027",cat:"ITE",what:"PGY-3 ITE testing window",det:"",est:true},
- {id:"credit",e:"2027-10-16",c:[["2027-09-01","ABIM 50% fee credit opens"],["2027-10-16","ABIM 50% fee credit: last day"]],d:"2027-09-01",when:"Sep 1 - Oct 16, 2027",cat:"Boards",what:"ABIM 50% fee credit application",det:"Cuts the exam fee by $715 if awarded. Priority goes to residents whose programs don't provide funding, but if you have a family or any hardship, still apply!",est:true},
+ {id:"credit",e:"2027-10-16",c:[["2027-09-01","Apply for ABIM 50% off: opens today"],["2027-10-16","Apply for ABIM 50% off: LAST DAY"]],d:"2027-09-01",when:"Sep 1 - Oct 16, 2027",cat:"Boards",what:"ABIM 50% fee credit application",det:"Cuts the exam fee by $715 if awarded. Priority goes to residents whose programs don't provide funding, but if you have a family or any hardship, still apply!",est:true},
  {id:"jobs",e:"2027-12-31",solo:1,c:[["2027-10-01","Start applying for hospitalist jobs"]],d:"2027-10-01",when:"Oct - Dec 2027",cat:"Hospitalist",what:"Apply for hospitalist jobs",det:"",est:false},
- {id:"ite-scores",c:[["2027-10-15","ITE scores released"]],d:"2027-10-15",when:"Oct 15, 2027",cat:"ITE",what:"ITE scores released",det:"Below the 40th percentile, start UWorld early.",est:true},
+ {id:"ite-scores",skip:1,c:[["2027-10-15","ITE scores released"]],d:"2027-10-15",when:"Oct 15, 2027",cat:"ITE",what:"ITE scores released",det:"Below the 40th percentile, start UWorld early.",est:true},
  {id:"rank",c:[["2027-11-18","NRMP rank list deadline"]],d:"2027-11-18",when:"Nov 18, 2027",cat:"Fellowship",what:"NRMP rank list deadline",det:"Medicine and Pediatric Specialties Match. Check your specialty's calendar.",est:true},
- {id:"abim-reg",c:[["2027-12-01","ABIM registration opens"]],d:"2027-12-01",when:"Dec 1, 2027",cat:"Boards",what:"ABIM registration opens",det:"Register early to get the date you want.",warn:"MAKE SURE TO REGISTER FOR A TEST CENTER WHERE YOU WILL BE (YOUR FELLOWSHIP OR JOB CITY), NOT WHERE YOU ARE NOW.",est:true},
+ {id:"abim-reg",c:[["2027-12-01","Register for ABIM: opens today"]],d:"2027-12-01",when:"Dec 1, 2027",cat:"Boards",what:"ABIM registration opens",det:"Register early to get the date you want.",warn:"MAKE SURE TO REGISTER FOR A TEST CENTER WHERE YOU WILL BE (YOUR FELLOWSHIP OR JOB CITY), NOT WHERE YOU ARE NOW.",est:true},
  {id:"match",c:[["2027-12-02","Fellowship Match Day"]],d:"2027-12-02",when:"Dec 2, 2027",cat:"Fellowship",what:"Match Day \u2605",det:"",est:true},
  {e:"2027-12-31",d:"2027-12-15",when:"Dec 2027",cat:"Boards",what:"UWorld class group purchase",det:"Usually $50 off the 180-day plan if enough of us sign up. Deadline to be announced.",est:true},
  {id:"license",e:"2028-03-31",solo:1,c:[["2028-01-15","Apply for full medical license"]],d:"2028-01-15",when:"Jan - Mar 2028",cat:"Hospitalist",what:"Apply for your full license",det:"Licensing and credentialing take 3-5 months.",est:false},
- {id:"abim-close",c:[["2028-04-15","ABIM registration deadline"]],d:"2028-04-15",when:"Apr 15, 2028",cat:"Boards",what:"ABIM regular registration deadline",det:"Late registration runs Apr 16 - Apr 28 with a non-refundable $400 fee. Nothing after that.",est:true},
- {id:"grad",c:[["2028-06-30","Residency ends"]],d:"2028-06-30",when:"Jun 30, 2028",cat:"Everyone",what:"Residency ends",det:"Fellowships and new jobs usually start July 1.",est:false},
+ {id:"abim-close",c:[["2028-04-15","Register for ABIM: last day without late fee"]],d:"2028-04-15",when:"Apr 15, 2028",cat:"Boards",what:"ABIM regular registration deadline",det:"Late registration runs Apr 16 - Apr 28 with a non-refundable $400 fee. Nothing after that.",est:true},
+ {id:"grad",skip:1,c:[["2028-06-30","Residency ends"]],d:"2028-06-30",when:"Jun 30, 2028",cat:"Everyone",what:"Residency ends",det:"Fellowships and new jobs usually start July 1.",est:false},
  {e:"2028-08-31",d:"2028-08-10",when:"Aug 2028",cat:"Boards",what:"ABIM Internal Medicine exam",det:"2027 dates were Aug 12, 16, 17, 25 and 26. About 10 hours.",est:true}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -333,7 +335,7 @@ function ics(items){
   items.forEach(x=>x.c.forEach((c,i)=>o.push("BEGIN:VEVENT","UID:"+x.id+"-"+i+"@hfh-im28.github.io","DTSTAMP:20261222T000000Z","DTSTART;VALUE=DATE:"+c[0].replace(/-/g,""),"DTEND;VALUE=DATE:"+nd(c[0]),"SUMMARY:"+q(ttl(x,c)),"URL:"+SITE,"TRANSP:TRANSPARENT","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+q(ttl(x,c)),"TRIGGER:-P7D","END:VALARM","END:VEVENT")));
   return o.concat("END:VCALENDAR","").join("\r\n");
 }
-const calUI=(x,i)=>x.c?`<details class="cal"><summary>Add to calendar</summary><div><button type="button" data-i="${i}">iPhone or Outlook</button>${x.c.map(c=>`<a href="${esc(gcal(x,c))}" target="_blank" rel="noopener">Google${x.c.length>1?": "+(c===x.c[0]?"opens":"last day"):""}</a>`).join("")}</div></details>`:"";
+const calUI=(x,i)=>x.c?`<details class="cal"><summary>Add to calendar</summary><div><button type="button" data-i="${i}">iPhone/Mac or Outlook</button>${x.c.map(c=>`<a href="${esc(gcal(x,c))}" target="_blank" rel="noopener">Google${x.c.length>1?": "+(c===x.c[0]?"opens":"last day"):""}</a>`).join("")}</div></details>`:"";
 const list=document.getElementById("dateList");
 list.addEventListener("click",e=>{
   const b=e.target.closest("button[data-i]");if(!b)return;
