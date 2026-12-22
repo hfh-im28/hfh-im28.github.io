@@ -44,7 +44,7 @@ nav a:hover{text-decoration:underline}
 <header><div class="wrap">
   <p class="logo">IM<span>28</span></p>
   <p class="sub">Henry Ford Hospital Internal Medicine, Class of 2028</p>
-  <nav><a href="#dates">Dates</a><a href="#resources">Study resources</a><a href="#calc">Fee calculator</a><a href="#matched">Where we matched</a><a href="#plan">Study plan</a><a href="#links">Official links</a></nav>
+  <nav><a href="#dates">Dates</a><a href="#resources">Study resources</a><a href="#signals">Signals and fees</a><a href="#matched">Where we matched</a><a href="#hospitalist">Hospitalists</a><a href="#plan">Study plan</a><a href="#links">Official links</a></nav>
 </div></header>
 <div class="hero"><div class="wrap" id="nextUp">Next up: loading dates.</div></div>
 
@@ -59,8 +59,14 @@ nav a:hover{text-decoration:underline}
 .dl .what{font-weight:bold}
 .dl .det{font-size:14px}
 .tag{display:inline-block;font-size:12px;font-weight:bold;padding:1px 8px;border-radius:10px;margin-right:6px;vertical-align:1px}
-.t-Fellowship{background:#e8f0fb;color:#1d5fa8}.t-Boards{background:#fdeae3;color:#b33f16}.t-ITE{background:#ddf8ee;color:#16704f}.t-Everyone{background:#ececf4;color:#3b3f63}
+.t-Fellowship{background:#e8f0fb;color:#1d5fa8}.t-Boards{background:#fdeae3;color:#b33f16}.t-ITE{background:#ddf8ee;color:#16704f}.t-Hospitalist{background:#f1eafa;color:#5d3a93}.t-Everyone{background:#ececf4;color:#3b3f63}
 .est{font-size:12px;color:var(--org);font-weight:bold}
+.subs{margin:14px 0;padding:14px 16px;background:#13216a;color:#fff;border-left:5px solid var(--blue);font-size:14px}
+.subs .btn2{background:#fff;color:#1a1f3d;border-color:var(--blue)}
+.subs p{margin:4px 0 8px}
+.btn2{display:inline-block;margin:2px 8px 2px 0;padding:9px 16px;border:2px solid var(--mint);border-radius:22px;text-decoration:none;color:var(--ink);font-weight:bold;background:var(--bg)}
+.cal{font-size:13px;margin-top:4px}.cal summary{cursor:pointer;color:var(--blue);display:inline-block;padding:4px 0}
+.cal a,.cal button{font:inherit;color:var(--blue);background:none;border:0;padding:6px 14px 6px 0;text-decoration:underline;cursor:pointer}
 .warn{display:block;margin-top:6px;background:#fff36b;color:#000;font-weight:bold;padding:4px 8px}
 .dl li.past{opacity:.45}
 .dl li.next{background:var(--pale);box-shadow:inset 5px 0 0 var(--org)}
@@ -69,11 +75,18 @@ nav a:hover{text-decoration:underline}
 <section id="dates"><div class="wrap">
   <h2>Important dates</h2>
   <p class="note">Dates marked <span class="est">Estimate</span> are based on the official dates for the class ahead of us (2027 ERAS season, 2027 ABIM exam). Our dates are not posted yet. I'll update them when they are.</p>
+  <div class="subs">
+    <b>Add dates to your phone calendar</b>
+    <p>Add the fellowship, ABIM and ITE dates to your calendar. They update when I update them.</p>
+    <a class="btn2" href="webcal://hfh-im28.github.io/im28.ics">iPhone</a>
+    <a class="btn2" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fhfh-im28.github.io%2Fim28.ics" target="_blank" rel="noopener">Google Calendar</a>
+  </div>
   <div class="filters" role="group" aria-label="Filter dates">
     <button aria-pressed="true" data-f="All">All</button>
     <button aria-pressed="false" data-f="Fellowship">Fellowship</button>
     <button aria-pressed="false" data-f="Boards">ABIM boards</button>
     <button aria-pressed="false" data-f="ITE">ITE</button>
+    <button aria-pressed="false" data-f="Hospitalist">Hospitalist</button>
   </div>
   <ul class="dl" id="dateList"></ul>
 </div></section>
@@ -123,7 +136,7 @@ nav a:hover{text-decoration:underline}
       <p>Comes with MKSAP.</p>
     </div>
   </div>
-  <div class="fund"><b>Pay with your education fund.</b> Henry Ford gives each of us $1,500 a year for education and development. UWorld plus MKSAP fits inside one year's fund.</div>
+  <div class="fund"><b>Pay with education fund</b> ($1,500 per year for education and development, covers UWorld and MKSAP).</div>
 </div></section>
 
 <style>
@@ -171,6 +184,18 @@ nav a:hover{text-decoration:underline}
 .brk{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
 .brk td{padding:4px 0;border-bottom:1px solid var(--line)}.brk td:last-child{text-align:right;white-space:nowrap}
 </style>
+<style>
+.sig{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.sig th{text-align:left;color:var(--navy);border-bottom:2px solid var(--org);padding:6px 0}
+.sig td{padding:8px 0;border-bottom:1px solid var(--line)}
+.sig td:last-child,.sig th:last-child{text-align:right;white-space:nowrap;font-weight:bold}
+</style>
+<section id="signals"><div class="wrap">
+  <h2>Signals per specialty</h2>
+  <table class="sig"><thead><tr><th>Fellowship</th><th>Signals</th></tr></thead><tbody><tr><td>Cardiology</td><td>20</td></tr><tr><td>Hematology &amp; Oncology</td><td>5 gold + 15 silver</td></tr><tr><td>Gastroenterology</td><td>5 gold + 10 silver</td></tr><tr><td>Pulmonary &amp; Critical Care</td><td>15</td></tr><tr><td>Critical Care</td><td>10</td></tr><tr><td>Rheumatology</td><td>7</td></tr><tr><td>Allergy &amp; Immunology</td><td>5</td></tr><tr><td>Endocrinology</td><td>5</td></tr><tr><td>Hospice &amp; Palliative Medicine</td><td>5</td></tr><tr><td>Sleep Medicine</td><td>4</td></tr><tr><td>Pulmonary only</td><td>2</td></tr></tbody></table>
+  <p class="note"><span class="est" style="font-size:inherit">Last cycle</span> 2027 ERAS season numbers. Ours can change. If a specialty is not here, it was not on the AAMC signals list. <a href="https://students-residents.aamc.org/applying-residencies-eras/program-signaling-2027-myeras-application-season">Check AAMC</a></p>
+</div></section>
+
 <section id="calc"><div class="wrap">
   <h2>Fellowship fee calculator</h2>
   <p class="note">Based on 2027 ERAS fees. Tax is added on top based on your billing address. NRMP charges its own Match registration fee separately.</p>
@@ -202,6 +227,36 @@ nav a:hover{text-decoration:underline}
   <div class="yrs" id="yrs" role="group" aria-label="Match year"></div>
   <p id="ysum" style="font-weight:bold;margin:10px 0 0"></p>
   <div id="mlist"></div>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:12px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.steps b{color:var(--navy)}
+@media(max-width:600px){.steps li{grid-template-columns:1fr}}
+</style>
+<section id="hospitalist"><div class="wrap">
+  <h2>Going hospitalist</h2>
+  <p>No match and no single deadline, so it is easy to start late. This is a suggested timeline.</p>
+  <ul class="steps">
+    <li><b>Jul-Sep 2027</b><span>Update your CV, find a hospitalist mentor and line up references.</span></li>
+    <li><b>Oct-Dec 2027</b><span>Apply and interview. Need a visa? Start earlier and talk to GME first.</span></li>
+    <li><b>Jan-Mar 2028</b><span>Get the contract reviewed, then sign. Apply for your full license and start credentialing. Allow 3-5 months for both.</span></li>
+    <li><b>Apr-Jun 2028</b><span>Finish credentialing, DEA and insurance enrollment.</span></li>
+  </ul>
+  <h3>Michigan full license</h3>
+  <ul class="rl">
+    <li><b>MD fee:</b> $375 for the license, plus $259.10 for the controlled substance license.</li>
+    <li><b>Sent directly to the state:</b> USMLE scores (FSMB), postgraduate training form (our program), and medical school certification or ECFMG certification for IMGs.</li>
+    <li><b>Trainings:</b> implicit bias (2 hours), human trafficking, and opioids for the controlled substance license.</li>
+    <li><b>Also:</b> criminal background check.</li>
+  </ul>
+  <h3>Links</h3>
+  <ul class="rl">
+    <li><a href="https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/medical/medical-doctor-licensing-guides-and-faqs/md-licensing-guide-and-faqs">Michigan MD license guide</a></li>
+    <li><a href="https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/osteo/osteopathic-medicine-and-surgery-licensing-guides-and-faqs/osteopathic-physician-licensing-guide-and-faqs">Michigan DO license guide</a></li>
+    <li><a href="https://hospitalmedicine.org/link/cc42ba55b55e4b2aba52fc6e99287a2a.aspx">Hospitalist career guide (Society of Hospital Medicine)</a></li>
+  </ul>
 </div></section>
 
 <section id="plan"><div class="wrap">
@@ -248,31 +303,49 @@ footer a{color:#fff}
 <script>
 {
 const D=[
- {d:"2027-02-01",when:"Feb - Mar 2027",cat:"Fellowship",what:"Ask for letters of recommendation",det:"Give writers 2-3 months so letters are uploaded before July 1.",est:false},
- {d:"2027-06-05",when:"Jun 5, 2027",cat:"Fellowship",what:"ERAS token released (EFDO)",det:"$185, non-refundable. Get it early and start your application.",est:true},
- {d:"2027-07-01",when:"Jul 1, 2027",cat:"Fellowship",what:"ERAS July cycle opens for submissions",det:"9:00 a.m. ET. Submit <u>on day one</u>.",html:1,est:true},
- {d:"2027-07-15",when:"Jul 15, 2027",cat:"Fellowship",what:"Programs start reviewing applications",det:"9:00 a.m. ET.",est:true},
- {d:"2027-08-13",when:"Aug 13 - Sep 4, 2027",cat:"ITE",what:"PGY-3 ITE testing window",det:"",est:true},
- {d:"2027-09-01",when:"Sep 1 - Oct 16, 2027",cat:"Boards",what:"ABIM 50% fee credit application",det:"Cuts the exam fee by $715 if awarded. Priority goes to residents whose programs don't provide funding, but if you have a family or any hardship, still apply!",est:true},
- {d:"2027-10-15",when:"Oct 15, 2027",cat:"ITE",what:"ITE scores released",det:"Below the 40th percentile, start UWorld early.",est:true},
- {d:"2027-11-18",when:"Nov 18, 2027",cat:"Fellowship",what:"NRMP rank list deadline",det:"Medicine and Pediatric Specialties Match. Check your specialty's calendar.",est:true},
- {d:"2027-12-01",when:"Dec 1, 2027",cat:"Boards",what:"ABIM registration opens",det:"Register early to get the date you want.",warn:"MAKE SURE TO REGISTER FOR A TEST CENTER WHERE YOU WILL BE (YOUR FELLOWSHIP OR JOB CITY), NOT WHERE YOU ARE NOW.",est:true},
- {d:"2027-12-02",when:"Dec 2, 2027",cat:"Fellowship",what:"Match Day \u2605",det:"",est:true},
- {d:"2027-12-15",when:"Dec 2027",cat:"Boards",what:"UWorld class group purchase",det:"Usually $50 off the 180-day plan if enough of us sign up. Deadline to be announced.",est:true},
- {d:"2028-04-15",when:"Apr 15, 2028",cat:"Boards",what:"ABIM regular registration deadline",det:"Late registration runs Apr 16 - Apr 28 with a non-refundable $400 fee. Nothing after that.",est:true},
- {d:"2028-06-30",when:"Jun 30, 2028",cat:"Everyone",what:"Residency ends",det:"Fellowships and new jobs start July 1.",est:false},
- {d:"2028-08-10",when:"Aug 2028",cat:"Boards",what:"ABIM Internal Medicine exam",det:"2027 dates were Aug 12, 16, 17, 25 and 26. About 10 hours.",est:true}
+ {id:"lor",e:"2027-03-31",c:[["2027-02-01","Ask for letters of recommendation"]],d:"2027-02-01",when:"Feb - Mar 2027",cat:"Fellowship",what:"Ask for letters of recommendation",det:"Give writers 2-3 months so letters are uploaded before July 1.",est:false},
+ {id:"token",c:[["2027-06-05","ERAS token released"]],d:"2027-06-05",when:"Jun 5, 2027",cat:"Fellowship",what:"ERAS token released (EFDO)",det:"$185, non-refundable. Get it early and start your application.",est:true},
+ {id:"eras-open",c:[["2027-07-01","Submit ERAS today, 9 a.m. ET"]],d:"2027-07-01",when:"Jul 1, 2027",cat:"Fellowship",what:"ERAS July cycle opens for submissions",det:"9:00 a.m. ET. Submit <u>on day one</u>.",html:1,est:true},
+ {id:"review",c:[["2027-07-15","Fellowship programs start reviewing"]],d:"2027-07-15",when:"Jul 15, 2027",cat:"Fellowship",what:"Programs start reviewing applications",det:"9:00 a.m. ET.",est:true},
+ {id:"ite",e:"2027-09-04",c:[["2027-08-13","ITE window opens"]],d:"2027-08-13",when:"Aug 13 - Sep 4, 2027",cat:"ITE",what:"PGY-3 ITE testing window",det:"",est:true},
+ {id:"credit",e:"2027-10-16",c:[["2027-09-01","ABIM 50% fee credit opens"],["2027-10-16","ABIM 50% fee credit: last day"]],d:"2027-09-01",when:"Sep 1 - Oct 16, 2027",cat:"Boards",what:"ABIM 50% fee credit application",det:"Cuts the exam fee by $715 if awarded. Priority goes to residents whose programs don't provide funding, but if you have a family or any hardship, still apply!",est:true},
+ {id:"jobs",e:"2027-12-31",solo:1,c:[["2027-10-01","Start applying for hospitalist jobs"]],d:"2027-10-01",when:"Oct - Dec 2027",cat:"Hospitalist",what:"Apply for hospitalist jobs",det:"",est:false},
+ {id:"ite-scores",c:[["2027-10-15","ITE scores released"]],d:"2027-10-15",when:"Oct 15, 2027",cat:"ITE",what:"ITE scores released",det:"Below the 40th percentile, start UWorld early.",est:true},
+ {id:"rank",c:[["2027-11-18","NRMP rank list deadline"]],d:"2027-11-18",when:"Nov 18, 2027",cat:"Fellowship",what:"NRMP rank list deadline",det:"Medicine and Pediatric Specialties Match. Check your specialty's calendar.",est:true},
+ {id:"abim-reg",c:[["2027-12-01","ABIM registration opens"]],d:"2027-12-01",when:"Dec 1, 2027",cat:"Boards",what:"ABIM registration opens",det:"Register early to get the date you want.",warn:"MAKE SURE TO REGISTER FOR A TEST CENTER WHERE YOU WILL BE (YOUR FELLOWSHIP OR JOB CITY), NOT WHERE YOU ARE NOW.",est:true},
+ {id:"match",c:[["2027-12-02","Fellowship Match Day"]],d:"2027-12-02",when:"Dec 2, 2027",cat:"Fellowship",what:"Match Day \u2605",det:"",est:true},
+ {e:"2027-12-31",d:"2027-12-15",when:"Dec 2027",cat:"Boards",what:"UWorld class group purchase",det:"Usually $50 off the 180-day plan if enough of us sign up. Deadline to be announced.",est:true},
+ {id:"license",e:"2028-03-31",solo:1,c:[["2028-01-15","Apply for full medical license"]],d:"2028-01-15",when:"Jan - Mar 2028",cat:"Hospitalist",what:"Apply for your full license",det:"Licensing and credentialing take 3-5 months.",est:false},
+ {id:"abim-close",c:[["2028-04-15","ABIM registration deadline"]],d:"2028-04-15",when:"Apr 15, 2028",cat:"Boards",what:"ABIM regular registration deadline",det:"Late registration runs Apr 16 - Apr 28 with a non-refundable $400 fee. Nothing after that.",est:true},
+ {id:"grad",c:[["2028-06-30","Residency ends"]],d:"2028-06-30",when:"Jun 30, 2028",cat:"Everyone",what:"Residency ends",det:"Fellowships and new jobs usually start July 1.",est:false},
+ {e:"2028-08-31",d:"2028-08-10",when:"Aug 2028",cat:"Boards",what:"ABIM Internal Medicine exam",det:"2027 dates were Aug 12, 16, 17, 25 and 26. About 10 hours.",est:true}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const t=new Date();const today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
-const nextIdx=D.findIndex(x=>x.d>=today);
+const nextIdx=D.findIndex(x=>(x.e||x.d)>=today&&!x.solo);
+const nd=s=>{const a=s.split("-").map(Number);return new Date(Date.UTC(a[0],a[1]-1,a[2]+1)).toISOString().slice(0,10).replace(/-/g,"")};
+const ttl=(x,c)=>c[1]+(x.est?" (estimate)":"");
+const SITE="https://hfh-im28.github.io";
+const gcal=(x,c)=>"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(ttl(x,c))+"&dates="+c[0].replace(/-/g,"")+"/"+nd(c[0])+"&details="+encodeURIComponent((x.est?"Estimate. Check the site for updates: ":"")+SITE);
+function ics(items){
+  const q=s=>s.replace(/([,;\\])/g,"\\$1");
+  const o=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//IM28//Class dates//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:IM28","REFRESH-INTERVAL;VALUE=DURATION:P1D","X-PUBLISHED-TTL:P1D"];
+  items.forEach(x=>x.c.forEach((c,i)=>o.push("BEGIN:VEVENT","UID:"+x.id+"-"+i+"@hfh-im28.github.io","DTSTAMP:20261222T000000Z","DTSTART;VALUE=DATE:"+c[0].replace(/-/g,""),"DTEND;VALUE=DATE:"+nd(c[0]),"SUMMARY:"+q(ttl(x,c)),"URL:"+SITE,"TRANSP:TRANSPARENT","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+q(ttl(x,c)),"TRIGGER:-P7D","END:VALARM","END:VEVENT")));
+  return o.concat("END:VCALENDAR","").join("\r\n");
+}
+const calUI=(x,i)=>x.c?`<details class="cal"><summary>Add to calendar</summary><div><button type="button" data-i="${i}">iPhone or Outlook</button>${x.c.map(c=>`<a href="${esc(gcal(x,c))}" target="_blank" rel="noopener">Google${x.c.length>1?": "+(c===x.c[0]?"opens":"last day"):""}</a>`).join("")}</div></details>`:"";
 const list=document.getElementById("dateList");
+list.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-i]");if(!b)return;
+  const x=D[b.dataset.i],a=document.createElement("a"),u=URL.createObjectURL(new Blob([ics([x])],{type:"text/calendar"}));
+  a.href=u;a.download="im28-"+x.id+".ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+});
 function render(f){
   list.innerHTML=D.map((x,i)=>{
     if(f!=="All"&&x.cat!==f&&x.cat!=="Everyone")return "";
-    const cls=i===nextIdx?"next":(x.d<today&&x.when!=="Now"?"past":"");
+    const cls=i===nextIdx?"next":((x.e||x.d)<today?"past":"");
     const lbl=x.cat==="Boards"?"ABIM":x.cat;
-    return `<li class="${cls}"><div class="when">${esc(x.when)}</div><div><div class="what"><span class="tag t-${x.cat}">${esc(lbl)}</span>${esc(x.what)}</div><div class="det">${x.html?x.det:esc(x.det)} ${x.warn?`<span class="warn">${esc(x.warn)}</span>`:""} ${x.est?'<span class="est">Estimate</span>':""}</div></div></li>`;
+    return `<li class="${cls}"><div class="when">${esc(x.when)}</div><div><div class="what"><span class="tag t-${x.cat}">${esc(lbl)}</span>${esc(x.what)}</div><div class="det">${x.html?x.det:esc(x.det)} ${x.warn?`<span class="warn">${esc(x.warn)}</span>`:""} ${x.est?'<span class="est">Estimate</span>':""}</div>${calUI(x,i)}</div></li>`;
   }).join("");
 }
 render("All");
@@ -288,7 +361,7 @@ function calc(){const n=Math.max(0,Math.floor(+np.value||0)),a=fee(n),t=+tr.valu
 document.getElementById("tot").textContent="$"+(a+t+k).toLocaleString();
 document.getElementById("brk").innerHTML=`<tr><td>Applications (${n} programs)</td><td>$${a.toLocaleString()}</td></tr><tr><td>Transcript</td><td>$${t}</td></tr>`+(k?`<tr><td>EFDO token</td><td>$185</td></tr>`:"")}
 [np,tr,tk].forEach(e=>e.addEventListener("input",calc));calc();
-const MD={"2026": [["Cardiology", "Alyssa Naimi", "Henry Ford Hospital"], ["Cardiology", "Libby Ronchetto", "Henry Ford Hospital"], ["Cardiology", "Jacob Ross", "Aultman Hospital (Ohio)"], ["Cardiology", "Anthony Cholagh", "Corewell Health Dearborn"], ["Cardiology", "Tala Al Saleh", "University of Florida Jacksonville"], ["Gastroenterology", "Muneer Hasso", "Corewell Health Royal Oak"], ["Gastroenterology", "Ali Kadouh", "Henry Ford Hospital"], ["Gastroenterology", "Allie Malick", "Henry Ford Providence"], ["Gastroenterology", "Anju Pradeep", "Henry Ford Hospital"], ["Gastroenterology", "Razan Aburumman", "Mayo Clinic"], ["Gastroenterology", "Mohammed Abusuliman", "Trinity Health Ann Arbor"], ["Pulmonary & Critical Care", "Mansi Joglekar", "UT Houston"], ["Pulmonary & Critical Care", "Preet Katyara", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Ruchi Mangal", "Rush"], ["Pulmonary & Critical Care", "Christina Ramotowski", "Detroit Medical Center"], ["Pulmonary & Critical Care", "Kareem Elewa", "Henry Ford Hospital"], ["Critical Care", "Lauren Harvey", "Henry Ford Hospital"], ["Infectious Disease", "Angela Ishak", "Henry Ford Hospital"], ["Infectious Disease Critical Care", "Zaid Alodetalah", "Henry Ford Hospital"], ["Hematology & Oncology", "Sam Srinivasan", "Henry Ford Hospital"], ["Hematology & Oncology", "Rand Al-Adayleh", "East Carolina University"], ["Endocrinology", "Sarine Tahmazian", "Henry Ford Hospital"], ["Endocrinology", "Maya Taleb", "University of Michigan"], ["Endocrinology", "Leah Thomas", "Massachusetts General Hospital"], ["Rheumatology", "Seth Garrett", "Henry Ford Hospital"], ["Rheumatology", "Merna Ibrahim", "University of Toledo"], ["Rheumatology", "Mustafa Ali", "University of Michigan"], ["Rheumatology", "Ola Altahan", "Henry Ford Hospital"], ["Allergy & Immunology", "Avneet Grewal", "Henry Ford Hospital"]], "2025": [["Cardiology", "Dawood Jamil", "UMass Baystate"], ["Cardiology", "Arhum Mahmood", "Henry Ford St. John's"], ["Cardiology", "Muhammad Memon", "Henry Ford Providence"], ["Cardiology", "Omar Abdelhai", "Medical College of Georgia (Augusta University)"], ["Cardiology", "Tyler Andrews", "Henry Ford Hospital"], ["Cardiology", "Patrick McBride", "Henry Ford Hospital"], ["Gastroenterology", "Avi Toiv", "University of Michigan"], ["Gastroenterology", "Ahmad Alomari", "Trinity Health Ann Arbor"], ["Gastroenterology", "Muhammad Faisal", "Henry Ford Hospital"], ["Gastroenterology", "Polo Kostecki", "UCSF Fresno"], ["Gastroenterology", "Renieh Nabaty", "Detroit Medical Center"], ["Gastroenterology", "Abdulmalik Saleem", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Shannon Antishin", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Jonathan Major", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Jimmy Nehme", "UT Houston"], ["Pulmonary & Critical Care", "Aakash Srikanth", "Yale"], ["Pulmonary & Critical Care", "Rama Nakdali", "University of Cincinnati"], ["Hematology & Oncology", "Madison Drallmeier", "Trinity Health Ann Arbor"], ["Hematology & Oncology", "Tasnim Rahman", "Henry Ford Hospital"], ["Hematology & Oncology", "John Sherwood", "Henry Ford Hospital"], ["Hematology & Oncology", "Amer Tamr", "Henry Ford Hospital"], ["Endocrinology", "Sisira Kavuri", "University of North Carolina"], ["Endocrinology", "Julia Patton", "Emory University"], ["Endocrinology", "Andreea Rothstein-Costris", "Henry Ford Hospital"], ["Infectious Disease", "Saher Siddiqui", "University of Maryland"], ["Infectious Disease", "Johnny Zakhour", "Memorial Sloan Kettering"], ["Rheumatology", "Amanda Darzi", "Henry Ford Hospital"], ["Sleep Medicine", "Marielle Cabe", "Henry Ford Hospital"]], "2024": [["Cardiology", "Anas Al-Suraimi", "Henry Ford Hospital"], ["Cardiology", "Sara Ama", "Corewell Health Royal Oak"], ["Cardiology", "Asem Ayyad", "Henry Ford Hospital"], ["Cardiology", "Rama Ellauzi", "Mayo Clinic"], ["Cardiology", "Naa'irah Muhammad", "UT San Antonio"], ["Cardiology", "M. Ramzi Almajed", "Henry Ford Hospital"], ["Cardiology", "Samuel Gregerson", "Henry Ford St. John's"], ["Cardiology", "Renato Cerna Viacava", "University of Florida Jacksonville"], ["Cardiology", "Johnathan Stephan", "Henry Ford Providence"], ["Gastroenterology", "Suhaib Alhaj Ali", "Henry Ford Providence"], ["Gastroenterology", "Spandana Alluri", "UT Medical Branch"], ["Gastroenterology", "Ammad Chaudhary", "Henry Ford Hospital"], ["Gastroenterology", "Sanad Dawod", "Houston Methodist"], ["Gastroenterology", "Sheema Rehman", "Trinity Health Ann Arbor"], ["Gastroenterology", "Momin Samad", "Henry Ford Providence"], ["Gastroenterology", "Krishna Vemulapalli", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Jacob Foy", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Ryan Gandy", "Case Western Reserve"], ["Pulmonary & Critical Care", "Benjamin Goodman", "Yale"], ["Pulmonary & Critical Care", "Austin Parsons", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Kristopher Mosier", "UT Houston"], ["Critical Care", "Daniel Cotton", "Henry Ford Hospital"], ["Critical Care", "Christopher Cunningham", "Henry Ford Hospital"], ["Hematology & Oncology", "Brigid Jacob", "Henry Ford Hospital"], ["Hematology & Oncology", "Maria Jamil", "Henry Ford Hospital"], ["Hematology & Oncology", "Oscar Hinojosa Castro", "UT San Antonio"], ["Hematology & Oncology", "Shivani Sharma", "Medical University of South Carolina"], ["Endocrinology", "Dina Aljbour Almajali", "Henry Ford Hospital"], ["Endocrinology", "Nicolette Veracruz", "UCSF"], ["Sleep Medicine", "John Curran", "University of Chicago"], ["Sleep Medicine", "Tamara Jordan", "Henry Ford Hospital"], ["Hospice & Palliative Medicine", "Matthew Meranda", "MD Anderson Cancer Center"], ["Geriatrics", "Thomas Hagerman", "University of Michigan"]], "2023": [["Cardiology", "Mohamad Beidoun", "Henry Ford Hospital"], ["Cardiology", "David Gelovani", "Henry Ford Hospital"], ["Cardiology", "Jasmeet Kalsi", "University of Florida Jacksonville"], ["Cardiology", "Michael Kattula", "Corewell Health Dearborn"], ["Cardiology", "Mohamed Maki", "Ascension St. John"], ["Cardiology", "Liyan Obeidat", "Henry Ford Hospital"], ["Cardiology", "Varinder Singh", "NEOMED (Ohio)"], ["Cardiology", "Johnathan Stephan", "NEOMED (Ohio)"], ["Cardiology", "Nicholas Sturla", "Henry Ford Hospital"], ["Gastroenterology", "Bassem Farah", "Detroit Medical Center"], ["Gastroenterology", "Ahmed Ibrahim", "Trinity Health"], ["Gastroenterology", "Diana Jomaa-Rteil", "Henry Ford Hospital"], ["Gastroenterology", "Naoshin Khan", "Detroit Medical Center"], ["Gastroenterology", "Ahila Manivannan", "Detroit Medical Center"], ["Gastroenterology", "Mark Obri", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Mallory Brosious", "Case Western Reserve"], ["Pulmonary & Critical Care", "Medha Cherabuddi", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Al Muthanna Shadid", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Sulmaz Zahedi", "Henry Ford Hospital"], ["Nephrology & Critical Care", "Ryan Goleniak", "Henry Ford Hospital"], ["Hematology & Oncology", "Linda Albusoul", "Henry Ford Hospital"], ["Hematology & Oncology", "Omar Ammari", "University of Cincinnati"], ["Hematology & Oncology", "Shing Chao", "Johns Hopkins"], ["Hematology & Oncology", "Abeselom Geletu", "Rush"], ["Hematology & Oncology", "Kyle McElyea", "Henry Ford Hospital"], ["Hematology & Oncology", "Kunj Patel", "Henry Ford Hospital"], ["Hematology & Oncology", "Kashmira Wani", "Henry Ford Hospital"], ["Endocrinology", "Alexis Faber", "Henry Ford Hospital"], ["Rheumatology", "Amir Daneshvar", "Case Western Reserve"], ["Rheumatology", "Dana Nachawati", "Case Western Reserve"], ["Allergy & Immunology", "Mohamad Daklallah", "Henry Ford Hospital"]]};
+const MD={"2026": [["Cardiology", "Alyssa Naimi", "Henry Ford Hospital"], ["Cardiology", "Libby Ronchetto", "Henry Ford Hospital"], ["Cardiology", "Jacob Ross", "Aultman Hospital (Ohio)"], ["Cardiology", "Anthony Cholagh", "Corewell Health Dearborn"], ["Cardiology", "Tala Al Saleh", "University of Florida Jacksonville"], ["Gastroenterology", "Muneer Hasso", "Corewell Health Royal Oak"], ["Gastroenterology", "Ali Kadouh", "Henry Ford Hospital"], ["Gastroenterology", "Allie Malick", "Henry Ford Providence"], ["Gastroenterology", "Anju Pradeep", "Henry Ford Hospital"], ["Gastroenterology", "Razan Aburumman", "Mayo Clinic"], ["Gastroenterology", "Mohammed Abusuliman", "Trinity Health Ann Arbor"], ["Pulmonary & Critical Care", "Mansi Joglekar", "UT Houston"], ["Pulmonary & Critical Care", "Preet Katyara", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Ruchi Mangal", "Rush"], ["Pulmonary & Critical Care", "Christina Ramotowski", "Detroit Medical Center"], ["Pulmonary & Critical Care", "Kareem Elewa", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Mayar Helaly", "Detroit Medical Center"], ["Critical Care", "Lauren Harvey", "Henry Ford Hospital"], ["Infectious Disease", "Angela Ishak", "Henry Ford Hospital"], ["Infectious Disease Critical Care", "Zaid Alodetalah", "Henry Ford Hospital"], ["Hematology & Oncology", "Sam Srinivasan", "Henry Ford Hospital"], ["Hematology & Oncology", "Rand Al-Adayleh", "East Carolina University"], ["Endocrinology", "Sarine Tahmazian", "Henry Ford Hospital"], ["Endocrinology", "Maya Taleb", "University of Michigan"], ["Endocrinology", "Leah Thomas", "Massachusetts General Hospital"], ["Rheumatology", "Seth Garrett", "Henry Ford Hospital"], ["Rheumatology", "Merna Ibrahim", "University of Toledo"], ["Rheumatology", "Mustafa Ali", "University of Michigan"], ["Rheumatology", "Ola Altahan", "Henry Ford Hospital"], ["Allergy & Immunology", "Avneet Grewal", "Henry Ford Hospital"]], "2025": [["Cardiology", "Dawood Jamil", "UMass Baystate"], ["Cardiology", "Arhum Mahmood", "Henry Ford St. John's"], ["Cardiology", "Muhammad Memon", "Henry Ford Providence"], ["Cardiology", "Omar Abdelhai", "Medical College of Georgia (Augusta University)"], ["Cardiology", "Tyler Andrews", "Henry Ford Hospital"], ["Cardiology", "Patrick McBride", "Henry Ford Hospital"], ["Gastroenterology", "Avi Toiv", "University of Michigan"], ["Gastroenterology", "Ahmad Alomari", "Trinity Health Ann Arbor"], ["Gastroenterology", "Muhammad Faisal", "Henry Ford Hospital"], ["Gastroenterology", "Polo Kostecki", "UCSF Fresno"], ["Gastroenterology", "Renieh Nabaty", "Detroit Medical Center"], ["Gastroenterology", "Abdulmalik Saleem", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Shannon Antishin", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Jonathan Major", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Jimmy Nehme", "UT Houston"], ["Pulmonary & Critical Care", "Aakash Srikanth", "Yale"], ["Pulmonary & Critical Care", "Rama Nakdali", "University of Cincinnati"], ["Hematology & Oncology", "Madison Drallmeier", "Trinity Health Ann Arbor"], ["Hematology & Oncology", "Tasnim Rahman", "Henry Ford Hospital"], ["Hematology & Oncology", "John Sherwood", "Henry Ford Hospital"], ["Hematology & Oncology", "Amer Tamr", "Henry Ford Hospital"], ["Endocrinology", "Sisira Kavuri", "University of North Carolina"], ["Endocrinology", "Julia Patton", "Emory University"], ["Endocrinology", "Andreea Rothstein-Costris", "Henry Ford Hospital"], ["Infectious Disease", "Saher Siddiqui", "University of Maryland"], ["Infectious Disease", "Johnny Zakhour", "Memorial Sloan Kettering"], ["Rheumatology", "Amanda Darzi", "Henry Ford Hospital"], ["Sleep Medicine", "Marielle Cabe", "Henry Ford Hospital"]], "2024": [["Cardiology", "Anas Al-Suraimi", "Henry Ford Hospital"], ["Cardiology", "Sara Ama", "Corewell Health Royal Oak"], ["Cardiology", "Asem Ayyad", "Henry Ford Hospital"], ["Cardiology", "Rama Ellauzi", "Mayo Clinic"], ["Cardiology", "Naa'irah Muhammad", "UT San Antonio"], ["Cardiology", "M. Ramzi Almajed", "Henry Ford Hospital"], ["Cardiology", "Samuel Gregerson", "Henry Ford St. John's"], ["Cardiology", "Renato Cerna Viacava", "University of Florida Jacksonville"], ["Cardiology", "Johnathan Stephan", "Henry Ford Providence"], ["Gastroenterology", "Suhaib Alhaj Ali", "Henry Ford Providence"], ["Gastroenterology", "Spandana Alluri", "UT Medical Branch"], ["Gastroenterology", "Ammad Chaudhary", "Henry Ford Hospital"], ["Gastroenterology", "Sanad Dawod", "Houston Methodist"], ["Gastroenterology", "Sheema Rehman", "Trinity Health Ann Arbor"], ["Gastroenterology", "Momin Samad", "Henry Ford Providence"], ["Gastroenterology", "Krishna Vemulapalli", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Jacob Foy", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Ryan Gandy", "Case Western Reserve"], ["Pulmonary & Critical Care", "Benjamin Goodman", "Yale"], ["Pulmonary & Critical Care", "Austin Parsons", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Kristopher Mosier", "UT Houston"], ["Critical Care", "Daniel Cotton", "Henry Ford Hospital"], ["Critical Care", "Christopher Cunningham", "Henry Ford Hospital"], ["Hematology & Oncology", "Brigid Jacob", "Henry Ford Hospital"], ["Hematology & Oncology", "Maria Jamil", "Henry Ford Hospital"], ["Hematology & Oncology", "Oscar Hinojosa Castro", "UT San Antonio"], ["Hematology & Oncology", "Shivani Sharma", "Medical University of South Carolina"], ["Endocrinology", "Dina Aljbour Almajali", "Henry Ford Hospital"], ["Endocrinology", "Nicolette Veracruz", "UCSF"], ["Sleep Medicine", "John Curran", "University of Chicago"], ["Sleep Medicine", "Tamara Jordan", "Henry Ford Hospital"], ["Hospice & Palliative Medicine", "Matthew Meranda", "MD Anderson Cancer Center"], ["Geriatrics", "Thomas Hagerman", "University of Michigan"]], "2023": [["Cardiology", "Mohamad Beidoun", "Henry Ford Hospital"], ["Cardiology", "David Gelovani", "Henry Ford Hospital"], ["Cardiology", "Jasmeet Kalsi", "University of Florida Jacksonville"], ["Cardiology", "Michael Kattula", "Corewell Health Dearborn"], ["Cardiology", "Mohamed Maki", "Ascension St. John"], ["Cardiology", "Liyan Obeidat", "Henry Ford Hospital"], ["Cardiology", "Varinder Singh", "NEOMED (Ohio)"], ["Cardiology", "Johnathan Stephan", "NEOMED (Ohio)"], ["Cardiology", "Nicholas Sturla", "Henry Ford Hospital"], ["Gastroenterology", "Bassem Farah", "Detroit Medical Center"], ["Gastroenterology", "Ahmed Ibrahim", "Trinity Health"], ["Gastroenterology", "Diana Jomaa-Rteil", "Henry Ford Hospital"], ["Gastroenterology", "Naoshin Khan", "Detroit Medical Center"], ["Gastroenterology", "Ahila Manivannan", "Detroit Medical Center"], ["Gastroenterology", "Mark Obri", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Mallory Brosious", "Case Western Reserve"], ["Pulmonary & Critical Care", "Medha Cherabuddi", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Al Muthanna Shadid", "Henry Ford Hospital"], ["Pulmonary & Critical Care", "Sulmaz Zahedi", "Henry Ford Hospital"], ["Nephrology & Critical Care", "Ryan Goleniak", "Henry Ford Hospital"], ["Hematology & Oncology", "Linda Albusoul", "Henry Ford Hospital"], ["Hematology & Oncology", "Omar Ammari", "University of Cincinnati"], ["Hematology & Oncology", "Shing Chao", "Johns Hopkins"], ["Hematology & Oncology", "Abeselom Geletu", "Rush"], ["Hematology & Oncology", "Kyle McElyea", "Henry Ford Hospital"], ["Hematology & Oncology", "Kunj Patel", "Henry Ford Hospital"], ["Hematology & Oncology", "Kashmira Wani", "Henry Ford Hospital"], ["Endocrinology", "Alexis Faber", "Henry Ford Hospital"], ["Rheumatology", "Amir Daneshvar", "Case Western Reserve"], ["Rheumatology", "Dana Nachawati", "Case Western Reserve"], ["Allergy & Immunology", "Mohamad Daklallah", "Henry Ford Hospital"]]};
 const yrs=document.getElementById("yrs"),ml=document.getElementById("mlist"),ys=document.getElementById("ysum");
 function showY(y){
   [...yrs.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.y===y?"true":"false"));
