@@ -59,7 +59,7 @@ nav a:hover{text-decoration:underline}
 <header><div class="wrap">
   <p class="logo">IM<span>28</span></p>
   <p class="sub">Henry Ford Hospital Internal Medicine, Class of 2028</p>
-  <nav><a href="#dates">Dates</a><a href="#resources">Study</a><a href="#plan">Plan</a><a href="#signals">Signals</a><a href="#calc">Fees</a><a href="#matched">Matches</a><a href="#connections">Connections</a><a href="#hospitalist">Hospitalist</a><a href="#links">Links</a></nav>
+  <nav><a href="#dates">Dates</a><a href="#signals">Signals</a><a href="#calc">Fees</a><a href="#matched">Matches</a><a href="#connections">Connections</a><a href="#hospitalist">Hospitalist</a><a href="#resources">Study</a><a href="#plan">Plan</a><a href="#links">Links</a></nav>
 </div></header>
 <div class="hero"><div class="wrap" id="nextUp">Next up: loading dates.</div></div>
 
@@ -118,7 +118,121 @@ nav a:hover{text-decoration:underline}
 .fund{margin-top:16px;padding:14px 16px;background:var(--pale);border-left:5px solid var(--mint);font-size:14px}
 @media(max-width:760px){.cards{grid-template-columns:1fr}}
 </style>
-<details class="sec" id="resources"><summary><h2>Study resources</h2></summary><div class="in">
+<details class="sec" id="signals"><summary><h2>Signals per specialty</h2></summary><div class="in">
+  <table class="sig"><thead><tr><th>Fellowship</th><th>Signals</th></tr></thead><tbody><tr><td>Cardiology</td><td>20</td></tr><tr><td>Hematology &amp; Oncology</td><td>5 gold + 15 silver</td></tr><tr><td>Gastroenterology</td><td>5 gold + 10 silver</td></tr><tr><td>Pulmonary &amp; Critical Care</td><td>15</td></tr><tr><td>Critical Care</td><td>10</td></tr><tr><td>Rheumatology</td><td>7</td></tr><tr><td>Allergy &amp; Immunology</td><td>5</td></tr><tr><td>Endocrinology</td><td>5</td></tr><tr><td>Hospice &amp; Palliative Medicine</td><td>5</td></tr><tr><td>Sleep Medicine</td><td>4</td></tr><tr><td>Pulmonary only</td><td>2</td></tr></tbody></table>
+  <p class="note"><span class="est" style="font-size:inherit">Last cycle</span> 2027 ERAS season numbers. Ours can change. If a specialty is not here, it was not on the AAMC signals list. <a href="https://students-residents.aamc.org/applying-residencies-eras/program-signaling-2027-myeras-application-season">Check AAMC</a></p>
+</div></details>
+<details class="sec" id="calc"><summary><h2>Fellowship fee calculator</h2></summary><div class="in">
+  <p class="note">Based on 2027 ERAS fees. Tax is added on top based on your billing address. NRMP charges its own Match registration fee separately.</p>
+  <div class="calc">
+    <label for="np">Number of programs</label>
+    <input id="np" type="number" min="0" max="300" value="40" inputmode="numeric">
+    <label for="tr">Exam transcript</label>
+    <select id="tr"><option value="70">USMLE ($70)</option><option value="80">COMLEX ($80)</option><option value="150">Both ($150)</option></select>
+    <label class="chk"><input id="tk" type="checkbox" checked> Include EFDO token ($185)</label>
+    <div class="total" id="tot">$0</div>
+    <table class="brk" id="brk"></table>
+  </div>
+</div></details>
+
+<style>
+.rl{list-style:none;padding:0;margin:8px 0 0}
+.rl li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rl a{font-weight:bold}
+</style>
+
+<style>
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:14px;border:1px solid var(--line)}
+.plan div{padding:12px 14px;border-right:1px solid var(--line);font-size:14px}
+.plan div:last-child{border-right:0}
+.plan b{display:block;color:var(--navy);margin-bottom:4px}
+@media(max-width:700px){.plan{grid-template-columns:1fr}.plan div{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<style>
+.calc{border:1px solid var(--line);border-top:5px solid var(--org);padding:16px;margin-top:14px}
+.calc label{display:block;font-weight:bold;margin:10px 0 4px;font-size:14px}
+.calc input[type=number],.calc select{font:inherit;font-size:16px;padding:8px 10px;width:160px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc .chk{font-weight:normal}
+.total{font-size:30px;font-weight:bold;color:var(--navy);margin:14px 0 4px}
+.brk{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.brk td{padding:4px 0;border-bottom:1px solid var(--line)}.brk td:last-child{text-align:right;white-space:nowrap}
+</style>
+<style>
+.sig{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.sig th{text-align:left;color:var(--navy);border-bottom:2px solid var(--org);padding:6px 0}
+.sig td{padding:8px 0;border-bottom:1px solid var(--line)}
+.sig td:last-child,.sig th:last-child{text-align:right;white-space:nowrap;font-weight:bold}
+</style>
+<details class="sec" id="matched"><summary><h2>Where we matched</h2></summary><div class="in">
+  <p class="note">HFH IM residents' fellowship matches over the last four years, from the program's posts.</p>
+  <div class="yrs" id="yrs" role="group" aria-label="Match year"></div>
+  <p id="ysum" style="font-weight:bold;margin:10px 0 0"></p>
+  <div id="mlist"></div>
+</div></details>
+
+<details class="sec" id="connections"><summary><h2>Attendings with society roles</h2></summary><div class="in">
+  <p>HFH attendings with society roles. Tap a specialty to see names.</p>
+  <details class="att"><summary><b>Cardiology</b> <span>PD: Bobak Rabbani</span></summary><ul><li><b>Khaldoon Alaswad</b> (interventional): ACC and SCAI Fellow, cath lab director</li><li><b>Jennifer Cowger</b> (heart failure): HFSA Devices Committee, ACC Michigan heart failure representative</li><li><b>Karthik Ananth</b> (imaging): ACC Michigan Chapter Governor/President, 2022-2025</li><li><b>Babar Basir</b> (interventional): ACC Michigan Chapter district representative</li><li><b>Celeste Williams</b> (cardiology): ACC Michigan Chapter Quality Committee Chair, AHA Heart of Detroit Chair</li><li><b>Pedro Villablanca</b> (structural): SCAI 2027 Fellows Summit Chair</li><li><b>Herbert Aronow</b> (interventional, vascular): SCAI Secretary, past President of the Society for Vascular Medicine</li><li><b>David Lanfear</b> (heart failure): ACC Accreditation Oversight Committee, HFSA Audit Committee, past HFSA Board of Directors</li><li><b>Vikas Aggarwal</b> (interventional, PE and CTEPH): SCAI Fellow, Chair of the SCAI/SVM/PERT statement on balloon pulmonary angioplasty</li><li><b>James McCord</b> (general cardiology): ACC 2022 chest pain pathway writing committee, past Society of Chest Pain Centers trustee</li><li><b>Gillian Grafton</b> (heart failure, critical care): HFSA consensus statement co-author, CICU director, critical care cardiology PD</li><li><b>James Lee</b> (structural imaging): Fellow of ACC, ASE and SCCT, SCCT training guideline co-author, structural imaging PD</li><li><b>Pedro Engel Gonzalez</b> (structural): ACC and SCAI Fellow, SCAI journal (JSCAI) Editorial Fellow</li><li><b>Brittany Fuller</b> (interventional): Fellow of ACC, SCAI and ASE</li><li><b>Gerald Koenig</b> (interventional): ACC and SCAI Fellow</li><li><b>Madhulata Reddy</b> (cardio-oncology): ACC Fellow, certified by the International Cardio-Oncology Society</li><li><b>Bryan Zweig</b> (imaging, associate PD): ACC Fellow</li><li><b>Henry Kim</b> (cardiology): ACC Fellow, Division Head</li><li><b>Tiberio Frisoli</b> (structural): ACC Fellow, structural heart medical director</li><li><b>Brian O'Neill</b> (structural): ACC Fellow</li><li><b>Michael Hudson</b> (general cardiology): ACC Fellow</li><li><b>John Dawdy</b> (imaging): ACC Fellow</li><li><b>Georgi Fram</b> (structural imaging): ACC Fellow</li></ul></details>
+  <details class="att"><summary><b>Gastroenterology</b> <span>PD: Reena Salgia</span></summary><ul><li><b>Kimberly Brown</b> (hepatology): AASLD Foundation Board Chair, past AASLD Secretary, past Treasurer of the American Society of Transplantation</li><li><b>Reena Salgia</b> (hepatology): AASLD Fellow, ACG guideline co-author</li><li><b>Sumit Singla</b> (advanced endoscopy): ASGE Fellow</li><li><b>Anas Kutait</b> (GI, associate PD): AGA and ACG Fellow</li><li><b>Cyrus Piraka</b> (advanced endoscopy): ASGE Fellow</li><li><b>Syed-Mohammed Jafri</b> (transplant hepatology, associate PD): AASLD 2026 meeting speaker</li><li><b>Jason Schairer</b> (IBD, associate PD): ACG FDA Related Matters Committee, Crohn's &amp; Colitis Foundation Michigan medical committee</li><li><b>Jessica Mellinger</b> (hepatology, alcohol-related liver disease): AASLD 2025 and 2026 meeting speaker, Global NASH Council member</li><li><b>Stuart Gordon</b> (hepatology): AASLD Fellow, Global NASH Council member</li><li><b>Humberto Gonzalez</b> (hepatology): AASLD Fellow</li><li><b>Mazen Elatrache</b> (advanced endoscopy): ASGE and AGA Fellow</li><li><b>Eva Alsheik</b> (motility): Michigan GI Society 2024 meeting course director</li><li><b>Yakir Muszkat</b> (gastroenterology): ACG member</li></ul></details>
+  <details class="att"><summary><b>Pulmonary &amp; Critical Care</b> <span>PD: Javier Diaz-Mendoza</span></summary><ul><li><b>Daniel Ouellette</b> (pulm crit): past CHEST Board of Regents, past CHEST Guideline Oversight Chair</li><li><b>Javier Diaz-Mendoza</b> (interventional pulm): ATS Fellow, has chaired the ATS critical care core curriculum, AABIP guideline co-author</li><li><b>Rana Awdish</b> (pulmonary hypertension): ATS 2026 plenary speaker</li><li><b>Geneva Tatem</b> (critical care): past President of APCCMPD (pulm crit program directors)</li><li><b>Melanie Garbarino</b> (pulm crit): APCCMPD and ATS committee member</li><li><b>Labib Debiane</b> (interventional pulm PD): AABIP Secretary-Treasurer</li><li><b>Michael Simoff</b> (interventional pulm): CHEST Fellow, helped write the national interventional pulm fellowship standards</li><li><b>Sara Hegab</b> (pulm crit): CHEST, ATS and SCCM member</li></ul></details>
+  <details class="att"><summary><b>Critical Care</b> <span>PD: Jayna Gardner-Gray</span></summary><ul><li><b>Jayna Gardner-Gray</b> (critical care): CHEST Educator Development Subcommittee, ATS committee member</li></ul></details>
+  <details class="att"><summary><b>Hematology &amp; Oncology</b> <span>PD: Vijayalakshmi Donthireddy</span></summary><ul><li><b>Philip Philip</b> (GI oncology): SWOG GI Committee Chair, Michigan Society of Hematology &amp; Oncology (MSHO) Board</li><li><b>Philip Kuriakose</b> (hematology): MSHO Immediate Past President</li><li><b>Clara Hwang</b> (prostate, bladder and kidney cancer): SWOG GU Committee, Cancer Control Chair</li><li><b>Fawzi Abu Rous</b> (lung cancer): ASCO stage IV lung cancer guideline panel, ASCO Trainee Council</li><li><b>Haythem Ali</b> (medical oncology): SWOG lead investigator for Henry Ford, NRG Oncology member</li><li><b>Vrushali Dabak</b> (breast cancer, hematology, associate PD): ASCO member</li><li><b>Shatha Farhan</b> (stem cell transplant): lead author of ASTCT special interest group recommendations</li><li><b>Muneer Abidi</b> (stem cell transplant): ASH and ASTCT member</li></ul></details>
+  <details class="att"><summary><b>Infectious Disease</b> <span>PD: Erica Herc</span></summary><ul><li><b>Marcus Zervos</b> (ID): Master of the American College of Physicians</li><li><b>George Alangaden</b> (transplant ID): Transplant ID PD, member of IDSA and the Michigan ID Society</li><li><b>Geehan Suleyman</b> (stewardship, infection prevention): IDSA and SHEA Fellow</li><li><b>Odaliz Abreu-Lanfranco</b> (ID): IDSA Fellow</li><li><b>Smitha Gudipati</b> (HIV): IDSA Fellow</li></ul></details>
+  <details class="att"><summary><b>Endocrinology</b> <span>PD: Shobana Athimulam</span></summary><ul><li><b>Sudhaker Rao</b> (bone and mineral): Endocrine Society 2024 vitamin D guideline panel, 2026 ECTS Bordier Award</li><li><b>Arti Bhan</b> (thyroid): AACE Fellow, Division Head</li><li><b>Shobana Athimulam</b> (adrenal): AACE Fellow</li><li><b>Sharon Lahiri</b> (endocrinology): member of the Endocrine Society and AACE</li><li><b>Jessica Shill</b> (diabetes, thyroid): member of the Endocrine Society</li><li><b>Shiri Levy</b> (endocrinology): AACE member</li><li><b>Natalia Genere</b> (thyroid): Endocrine Society 2026 meeting session chair</li><li><b>Kellyann Gomes</b> (endocrinology): AACE member</li></ul></details>
+  <details class="att"><summary><b>Nephrology</b> <span>PD: Snigdha Reddy</span></summary><ul><li><b>Sandeep Soman</b> (CKD): National Kidney Foundation Education Committee Chair</li><li><b>James Novak</b> (nephrology, critical care): ASN Fellow</li><li><b>Rohini Prashar</b> (transplant nephrology): AST committee that accredits transplant nephrology fellowships</li><li><b>Hesham Shaban</b> (nephrology): ASN 2026 guidance panel on conservative kidney management</li><li><b>Lalathaksha Kumbar</b> (interventional nephrology): ASDIN Membership Committee Chair, ASN Fellow</li><li><b>Mark Faber</b> (nephrology): ASN Fellow</li></ul></details>
+  <details class="att"><summary><b>Rheumatology</b> <span>PD: Amita Bishnoi-Singh</span></summary><ul><li><b>Alireza Meysami</b> (IgG4 disease, ultrasound): Michigan Rheumatism Society Education Board Chair, ACR Fellow, past President of the Wayne County Medical Society</li></ul></details>
+  <details class="att"><summary><b>Allergy &amp; Immunology</b> <span>PD: David Coleman</span></summary><ul><li><b>Alan Baptist</b> (asthma): AAAAI Fellow, has chaired its committee on asthma in the elderly</li><li><b>Haejin Kim</b> (allergy): Michigan Allergy and Asthma Society board representative</li><li><b>David Coleman</b> (allergy, PD): AAAAI and ACAAI member</li><li><b>Amy Eapen</b> (food allergy, associate PD): ACAAI Food Allergy Committee Chair</li></ul></details>
+  <details class="att"><summary><b>Sleep Medicine</b> <span>PD: Miriam Jaziri</span></summary><ul><li><b>Philip Cheng, PhD</b> (research): Sleep Research Society Foundation President</li><li><b>Christopher Drake, PhD</b> (research): former National Sleep Foundation Chairman</li><li><b>Thomas Roth, PhD</b> (research): past President of the Sleep Research Society, founding President of the National Sleep Foundation</li><li><b>Luisa Bazan</b> (sleep, pulm crit): AASM member, Division Head</li></ul></details>
+  <details class="att"><summary><b>Hospice &amp; Palliative Medicine</b> <span>PD: Karishma Ellis</span></summary><ul><li><b>Kristen Chasteen</b> (palliative medicine): AAHPM Fellow, Division Head</li></ul></details>
+  <details class="att"><summary><b>Internal Medicine</b> <span>PD: Odaliz Abreu-Lanfranco</span></summary><ul><li><b>Odaliz Abreu-Lanfranco</b> (residency PD): Michigan ACP Program Directors Committee Chair</li><li><b>Eric Scher</b> (IM): Michigan ACP Treasurer, Master of the ACP</li><li><b>Alexis Haftka-George</b> (IM, associate PD): Michigan ACP Governor's Council, Membership Chair</li><li><b>Scott Kaatz</b> (hospitalist): Michigan ACP Governor's Council, past President of the Anticoagulation Forum and of the SHM Michigan Chapter</li><li><b>Anupama Nair</b> (IM): Michigan ACP Annual Meeting Program Co-Chair</li><li><b>David Willens</b> (IM): Michigan ACP Mentorship Award 2026, ACP Fellow</li><li><b>Matthew George</b> (hospitalist): ACP and SHM Fellow, Hospital Medicine Division Head</li><li><b>Danielle Heidemann</b> (IM): ACP Fellow, Michigan ACP 2025 and 2026 speaker</li><li><b>Rachel Karmally</b> (IM, associate PD): ACP Fellow, Michigan ACP 2025 speaker</li><li><b>Vanessa Robinson</b> (IM): Michigan ACP Laureate Award 2015, ACP Fellow</li></ul></details>
+  <p class="note">Disclaimer: not a complete list. Based on public sources, December 2026. Missing someone? Tell me.</p>
+</div></details>
+
+<style>
+.yrs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.yrs button{font:inherit;font-size:14px;min-height:40px;padding:6px 16px;border-radius:22px;border:2px solid var(--mint);background:transparent;color:var(--ink);cursor:pointer}
+.yrs button[aria-pressed=true]{background:var(--mint);color:#0b1a3a;font-weight:bold}
+.spec{margin-top:16px}
+.spec h4{margin:0 0 4px;color:var(--navy);font-size:15px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.spec ul{list-style:none;margin:0;padding:0}
+.spec li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:5px 0;font-size:14px}
+.spec li span:last-child{color:var(--mute)}
+@media(max-width:600px){.spec li{grid-template-columns:1fr;gap:0}}
+</style>
+<details class="sec" id="hospitalist"><summary><h2>Becoming a hospitalist</h2></summary><div class="in">
+  <ul class="steps">
+    <li><b>Jul-Sep 2027</b><span>Update CV. Find hospitalist mentor and references.</span></li>
+    <li><b>Oct-Dec 2027</b><span>Apply and interview. If you need a visa, start earlier and talk to GME first.</span></li>
+    <li><b>Jan-Mar 2028</b><span>Review contract*, then sign. Apply for full license, start credentialing. Allow 3-5 months for both.</span></li>
+    <li><b>Apr-Jun 2028</b><span>Finish credentialing, DEA, insurance enrollment.</span></li>
+  </ul>
+  <div class="fund"><b>*Contract lawyer who gave us a lecture</b><br>Michelle D. Bayer<br>Joelson Rosenberg, PLC<br>30665 Northwestern Highway, Suite 200, Farmington Hills, MI 48334<br>Office: <a href="tel:+12486269966">248-626-9966</a><br>Email: <a href="mailto:mbayer@jrlawplc.com">mbayer@jrlawplc.com</a></div>
+  <h3>Michigan full license</h3>
+  <ul class="rl">
+    <li><b>MD/DO fee:</b> $375 for the license, plus $259.10 for the controlled substance license.</li>
+    <li><b>Sent directly to the state:</b> USMLE scores (FSMB) for MDs or COMLEX scores (NBOME) for DOs, postgraduate training form (our program), and medical school records or ECFMG certification for IMGs.</li>
+    <li><b>Trainings:</b> implicit bias (2 hours), human trafficking, and opioids for the controlled substance license.</li>
+    <li><b>Also:</b> criminal background check.</li>
+  </ul>
+  <h3>Links</h3>
+  <ul class="rl">
+    <li><a href="https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/medical/medical-doctor-licensing-guides-and-faqs/md-licensing-guide-and-faqs">Michigan MD license guide</a></li>
+    <li><a href="https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/osteo/osteopathic-medicine-and-surgery-licensing-guides-and-faqs/osteopathic-physician-licensing-guide-and-faqs">Michigan DO license guide</a></li>
+    <li><a href="https://hospitalmedicine.org/link/cc42ba55b55e4b2aba52fc6e99287a2a.aspx">Hospitalist career guide (Society of Hospital Medicine)</a></li>
+  </ul>
+</div></details>
+
+<style>
+.att{border-bottom:1px solid var(--line);font-size:14px}
+.att summary,.att.none{padding:13px 0;line-height:1.5}
+.att summary{cursor:pointer}
+.att summary b,.att.none b{color:var(--navy);font-size:15px;margin-right:6px}
+.att span{color:var(--mute)}
+.att.none{padding-left:17px}
+.att ul{list-style:none;margin:0 0 14px;padding:4px 0 4px 16px;border-left:4px solid var(--blue)}
+.att li{padding:5px 0}
+</style>
+<details class="sec" id="resources"><summary><h2>ABIM study resources</h2></summary><div class="in">
   <h3>Holy Grail</h3>
   <div class="cards">
     <div class="card">
@@ -173,107 +287,6 @@ nav a:hover{text-decoration:underline}
     <li><a href="https://www.clevelandclinicmeded.com/live/courses/goirim/">Cleveland Clinic IM board review</a>: the best-value course. Resident pricing with a letter from the program director.</li>
   </ul>
 </div></details>
-<details class="sec" id="plan"><summary><h2>Suggested study plan</h2></summary><div class="in">
-  <p>The exam falls in the first weeks of fellowship or your new job, so dedicated study has to happen in spring of PGY-3.</p>
-  <div class="plan">
-    <div><b>Jan-Apr 2028</b>UWorld first pass, 15-20 timed random questions a day.</div>
-    <div><b>May-Jun 2028</b>Try to have a dedicated 4-6 weeks of more studying.</div>
-    <div><b>Jul-Aug 2028</b>Light review, Board Basics, last self-assessment 2 weeks out.</div>
-  </div>
-  <p class="note">On the ITE: our program uses the 40th percentile as the cutoff. Below it, start UWorld early. Above the 70th percentile predicts passing.</p>
-</div></details>
-
-<style>
-.rl{list-style:none;padding:0;margin:8px 0 0}
-.rl li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.rl a{font-weight:bold}
-</style>
-
-<style>
-.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:14px;border:1px solid var(--line)}
-.plan div{padding:12px 14px;border-right:1px solid var(--line);font-size:14px}
-.plan div:last-child{border-right:0}
-.plan b{display:block;color:var(--navy);margin-bottom:4px}
-@media(max-width:700px){.plan{grid-template-columns:1fr}.plan div{border-right:0;border-bottom:1px solid var(--line)}}
-</style>
-<style>
-.calc{border:1px solid var(--line);border-top:5px solid var(--org);padding:16px;margin-top:14px}
-.calc label{display:block;font-weight:bold;margin:10px 0 4px;font-size:14px}
-.calc input[type=number],.calc select{font:inherit;font-size:16px;padding:8px 10px;width:160px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.calc .chk{font-weight:normal}
-.total{font-size:30px;font-weight:bold;color:var(--navy);margin:14px 0 4px}
-.brk{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
-.brk td{padding:4px 0;border-bottom:1px solid var(--line)}.brk td:last-child{text-align:right;white-space:nowrap}
-</style>
-<style>
-.sig{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
-.sig th{text-align:left;color:var(--navy);border-bottom:2px solid var(--org);padding:6px 0}
-.sig td{padding:8px 0;border-bottom:1px solid var(--line)}
-.sig td:last-child,.sig th:last-child{text-align:right;white-space:nowrap;font-weight:bold}
-</style>
-<details class="sec" id="signals"><summary><h2>Signals per specialty</h2></summary><div class="in">
-  <table class="sig"><thead><tr><th>Fellowship</th><th>Signals</th></tr></thead><tbody><tr><td>Cardiology</td><td>20</td></tr><tr><td>Hematology &amp; Oncology</td><td>5 gold + 15 silver</td></tr><tr><td>Gastroenterology</td><td>5 gold + 10 silver</td></tr><tr><td>Pulmonary &amp; Critical Care</td><td>15</td></tr><tr><td>Critical Care</td><td>10</td></tr><tr><td>Rheumatology</td><td>7</td></tr><tr><td>Allergy &amp; Immunology</td><td>5</td></tr><tr><td>Endocrinology</td><td>5</td></tr><tr><td>Hospice &amp; Palliative Medicine</td><td>5</td></tr><tr><td>Sleep Medicine</td><td>4</td></tr><tr><td>Pulmonary only</td><td>2</td></tr></tbody></table>
-  <p class="note"><span class="est" style="font-size:inherit">Last cycle</span> 2027 ERAS season numbers. Ours can change. If a specialty is not here, it was not on the AAMC signals list. <a href="https://students-residents.aamc.org/applying-residencies-eras/program-signaling-2027-myeras-application-season">Check AAMC</a></p>
-</div></details>
-
-<details class="sec" id="calc"><summary><h2>Fellowship fee calculator</h2></summary><div class="in">
-  <p class="note">Based on 2027 ERAS fees. Tax is added on top based on your billing address. NRMP charges its own Match registration fee separately.</p>
-  <div class="calc">
-    <label for="np">Number of programs</label>
-    <input id="np" type="number" min="0" max="300" value="40" inputmode="numeric">
-    <label for="tr">Exam transcript</label>
-    <select id="tr"><option value="70">USMLE ($70)</option><option value="80">COMLEX ($80)</option><option value="150">Both ($150)</option></select>
-    <label class="chk"><input id="tk" type="checkbox" checked> Include EFDO token ($185)</label>
-    <div class="total" id="tot">$0</div>
-    <table class="brk" id="brk"></table>
-  </div>
-</div></details>
-
-<style>
-.yrs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
-.yrs button{font:inherit;font-size:14px;min-height:40px;padding:6px 16px;border-radius:22px;border:2px solid var(--mint);background:transparent;color:var(--ink);cursor:pointer}
-.yrs button[aria-pressed=true]{background:var(--mint);color:#0b1a3a;font-weight:bold}
-.spec{margin-top:16px}
-.spec h4{margin:0 0 4px;color:var(--navy);font-size:15px;border-bottom:1px solid var(--line);padding-bottom:4px}
-.spec ul{list-style:none;margin:0;padding:0}
-.spec li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:5px 0;font-size:14px}
-.spec li span:last-child{color:var(--mute)}
-@media(max-width:600px){.spec li{grid-template-columns:1fr;gap:0}}
-</style>
-<details class="sec" id="matched"><summary><h2>Where we matched</h2></summary><div class="in">
-  <p class="note">HFH IM residents' fellowship matches over the last four years, from the program's posts.</p>
-  <div class="yrs" id="yrs" role="group" aria-label="Match year"></div>
-  <p id="ysum" style="font-weight:bold;margin:10px 0 0"></p>
-  <div id="mlist"></div>
-</div></details>
-
-<style>
-.att{border-bottom:1px solid var(--line);font-size:14px}
-.att summary,.att.none{padding:13px 0;line-height:1.5}
-.att summary{cursor:pointer}
-.att summary b,.att.none b{color:var(--navy);font-size:15px;margin-right:6px}
-.att span{color:var(--mute)}
-.att.none{padding-left:17px}
-.att ul{list-style:none;margin:0 0 14px;padding:4px 0 4px 16px;border-left:4px solid var(--blue)}
-.att li{padding:5px 0}
-</style>
-<details class="sec" id="connections"><summary><h2>Attendings with society roles</h2></summary><div class="in">
-  <p>HFH attendings with society roles. Tap a specialty to see names.</p>
-  <details class="att"><summary><b>Cardiology</b> <span>PD: Bobak Rabbani</span></summary><ul><li><b>Khaldoon Alaswad</b> (interventional): ACC and SCAI Fellow, cath lab director</li><li><b>Jennifer Cowger</b> (heart failure): HFSA Devices Committee, ACC Michigan heart failure representative</li><li><b>Karthik Ananth</b> (imaging): ACC Michigan Chapter Governor/President, 2022-2025</li><li><b>Babar Basir</b> (interventional): ACC Michigan Chapter district representative</li><li><b>Celeste Williams</b> (cardiology): ACC Michigan Chapter Quality Committee Chair, AHA Heart of Detroit Chair</li><li><b>Pedro Villablanca</b> (structural): SCAI 2027 Fellows Summit Chair</li><li><b>Herbert Aronow</b> (interventional, vascular): SCAI Secretary, past President of the Society for Vascular Medicine</li><li><b>David Lanfear</b> (heart failure): ACC Accreditation Oversight Committee, HFSA Audit Committee, past HFSA Board of Directors</li><li><b>Vikas Aggarwal</b> (interventional, PE and CTEPH): SCAI Fellow, Chair of the SCAI/SVM/PERT statement on balloon pulmonary angioplasty</li><li><b>James McCord</b> (general cardiology): ACC 2022 chest pain pathway writing committee, past Society of Chest Pain Centers trustee</li><li><b>Gillian Grafton</b> (heart failure, critical care): HFSA consensus statement co-author, CICU director, critical care cardiology PD</li><li><b>James Lee</b> (structural imaging): Fellow of ACC, ASE and SCCT, SCCT training guideline co-author, structural imaging PD</li><li><b>Pedro Engel Gonzalez</b> (structural): ACC and SCAI Fellow, SCAI journal (JSCAI) Editorial Fellow</li><li><b>Brittany Fuller</b> (interventional): Fellow of ACC, SCAI and ASE</li><li><b>Gerald Koenig</b> (interventional): ACC and SCAI Fellow</li><li><b>Madhulata Reddy</b> (cardio-oncology): ACC Fellow, certified by the International Cardio-Oncology Society</li><li><b>Bryan Zweig</b> (imaging, associate PD): ACC Fellow</li><li><b>Henry Kim</b> (cardiology): ACC Fellow, Division Head</li><li><b>Tiberio Frisoli</b> (structural): ACC Fellow, structural heart medical director</li><li><b>Brian O'Neill</b> (structural): ACC Fellow</li><li><b>Michael Hudson</b> (general cardiology): ACC Fellow</li><li><b>John Dawdy</b> (imaging): ACC Fellow</li><li><b>Georgi Fram</b> (structural imaging): ACC Fellow</li></ul></details>
-  <details class="att"><summary><b>Gastroenterology</b> <span>PD: Reena Salgia</span></summary><ul><li><b>Kimberly Brown</b> (hepatology): AASLD Foundation Board Chair, past AASLD Secretary, past Treasurer of the American Society of Transplantation</li><li><b>Reena Salgia</b> (hepatology): AASLD Fellow, ACG guideline co-author</li><li><b>Sumit Singla</b> (advanced endoscopy): ASGE Fellow</li><li><b>Anas Kutait</b> (GI, associate PD): AGA and ACG Fellow</li><li><b>Cyrus Piraka</b> (advanced endoscopy): ASGE Fellow</li><li><b>Syed-Mohammed Jafri</b> (transplant hepatology, associate PD): AASLD 2026 meeting speaker</li><li><b>Jason Schairer</b> (IBD, associate PD): ACG FDA Related Matters Committee, Crohn's &amp; Colitis Foundation Michigan medical committee</li><li><b>Jessica Mellinger</b> (hepatology, alcohol-related liver disease): AASLD 2025 and 2026 meeting speaker, Global NASH Council member</li><li><b>Stuart Gordon</b> (hepatology): AASLD Fellow, Global NASH Council member</li><li><b>Humberto Gonzalez</b> (hepatology): AASLD Fellow</li><li><b>Mazen Elatrache</b> (advanced endoscopy): ASGE and AGA Fellow</li><li><b>Eva Alsheik</b> (motility): Michigan GI Society 2024 meeting course director</li><li><b>Yakir Muszkat</b> (gastroenterology): ACG member</li></ul></details>
-  <details class="att"><summary><b>Pulmonary &amp; Critical Care</b> <span>PD: Javier Diaz-Mendoza</span></summary><ul><li><b>Daniel Ouellette</b> (pulm crit): past CHEST Board of Regents, past CHEST Guideline Oversight Chair</li><li><b>Javier Diaz-Mendoza</b> (interventional pulm): ATS Fellow, has chaired the ATS critical care core curriculum, AABIP guideline co-author</li><li><b>Rana Awdish</b> (pulmonary hypertension): ATS 2026 plenary speaker</li><li><b>Geneva Tatem</b> (critical care): past President of APCCMPD (pulm crit program directors)</li><li><b>Melanie Garbarino</b> (pulm crit): APCCMPD and ATS committee member</li><li><b>Labib Debiane</b> (interventional pulm PD): AABIP Secretary-Treasurer</li><li><b>Michael Simoff</b> (interventional pulm): CHEST Fellow, helped write the national interventional pulm fellowship standards</li><li><b>Sara Hegab</b> (pulm crit): CHEST, ATS and SCCM member</li></ul></details>
-  <details class="att"><summary><b>Critical Care</b> <span>PD: Jayna Gardner-Gray</span></summary><ul><li><b>Jayna Gardner-Gray</b> (critical care): CHEST Educator Development Subcommittee, ATS committee member</li></ul></details>
-  <details class="att"><summary><b>Hematology &amp; Oncology</b> <span>PD: Vijayalakshmi Donthireddy</span></summary><ul><li><b>Philip Philip</b> (GI oncology): SWOG GI Committee Chair, Michigan Society of Hematology &amp; Oncology (MSHO) Board</li><li><b>Philip Kuriakose</b> (hematology): MSHO Immediate Past President</li><li><b>Clara Hwang</b> (prostate, bladder and kidney cancer): SWOG GU Committee, Cancer Control Chair</li><li><b>Fawzi Abu Rous</b> (lung cancer): ASCO stage IV lung cancer guideline panel, ASCO Trainee Council</li><li><b>Haythem Ali</b> (medical oncology): SWOG lead investigator for Henry Ford, NRG Oncology member</li><li><b>Vrushali Dabak</b> (breast cancer, hematology, associate PD): ASCO member</li><li><b>Shatha Farhan</b> (stem cell transplant): lead author of ASTCT special interest group recommendations</li><li><b>Muneer Abidi</b> (stem cell transplant): ASH and ASTCT member</li></ul></details>
-  <details class="att"><summary><b>Infectious Disease</b> <span>PD: Erica Herc</span></summary><ul><li><b>Marcus Zervos</b> (ID): Master of the American College of Physicians</li><li><b>George Alangaden</b> (transplant ID): Transplant ID PD, member of IDSA and the Michigan ID Society</li><li><b>Geehan Suleyman</b> (stewardship, infection prevention): IDSA and SHEA Fellow</li><li><b>Odaliz Abreu-Lanfranco</b> (ID): IDSA Fellow</li><li><b>Smitha Gudipati</b> (HIV): IDSA Fellow</li></ul></details>
-  <details class="att"><summary><b>Endocrinology</b> <span>PD: Shobana Athimulam</span></summary><ul><li><b>Sudhaker Rao</b> (bone and mineral): Endocrine Society 2024 vitamin D guideline panel, 2026 ECTS Bordier Award</li><li><b>Arti Bhan</b> (thyroid): AACE Fellow, Division Head</li><li><b>Shobana Athimulam</b> (adrenal): AACE Fellow</li><li><b>Sharon Lahiri</b> (endocrinology): member of the Endocrine Society and AACE</li><li><b>Jessica Shill</b> (diabetes, thyroid): member of the Endocrine Society</li><li><b>Shiri Levy</b> (endocrinology): AACE member</li><li><b>Natalia Genere</b> (thyroid): Endocrine Society 2026 meeting session chair</li><li><b>Kellyann Gomes</b> (endocrinology): AACE member</li></ul></details>
-  <details class="att"><summary><b>Nephrology</b> <span>PD: Snigdha Reddy</span></summary><ul><li><b>Sandeep Soman</b> (CKD): National Kidney Foundation Education Committee Chair</li><li><b>James Novak</b> (nephrology, critical care): ASN Fellow</li><li><b>Rohini Prashar</b> (transplant nephrology): AST committee that accredits transplant nephrology fellowships</li><li><b>Hesham Shaban</b> (nephrology): ASN 2026 guidance panel on conservative kidney management</li><li><b>Lalathaksha Kumbar</b> (interventional nephrology): ASDIN Membership Committee Chair, ASN Fellow</li><li><b>Mark Faber</b> (nephrology): ASN Fellow</li></ul></details>
-  <details class="att"><summary><b>Rheumatology</b> <span>PD: Amita Bishnoi-Singh</span></summary><ul><li><b>Alireza Meysami</b> (IgG4 disease, ultrasound): Michigan Rheumatism Society Education Board Chair, ACR Fellow, past President of the Wayne County Medical Society</li></ul></details>
-  <details class="att"><summary><b>Allergy &amp; Immunology</b> <span>PD: David Coleman</span></summary><ul><li><b>Alan Baptist</b> (asthma): AAAAI Fellow, has chaired its committee on asthma in the elderly</li><li><b>Haejin Kim</b> (allergy): Michigan Allergy and Asthma Society board representative</li><li><b>David Coleman</b> (allergy, PD): AAAAI and ACAAI member</li><li><b>Amy Eapen</b> (food allergy, associate PD): ACAAI Food Allergy Committee Chair</li></ul></details>
-  <details class="att"><summary><b>Sleep Medicine</b> <span>PD: Miriam Jaziri</span></summary><ul><li><b>Philip Cheng, PhD</b> (research): Sleep Research Society Foundation President</li><li><b>Christopher Drake, PhD</b> (research): former National Sleep Foundation Chairman</li><li><b>Thomas Roth, PhD</b> (research): past President of the Sleep Research Society, founding President of the National Sleep Foundation</li><li><b>Luisa Bazan</b> (sleep, pulm crit): AASM member, Division Head</li></ul></details>
-  <details class="att"><summary><b>Hospice &amp; Palliative Medicine</b> <span>PD: Karishma Ellis</span></summary><ul><li><b>Kristen Chasteen</b> (palliative medicine): AAHPM Fellow, Division Head</li></ul></details>
-  <details class="att"><summary><b>Internal Medicine</b> <span>PD: Odaliz Abreu-Lanfranco</span></summary><ul><li><b>Odaliz Abreu-Lanfranco</b> (residency PD): Michigan ACP Program Directors Committee Chair</li><li><b>Eric Scher</b> (IM): Michigan ACP Treasurer, Master of the ACP</li><li><b>Alexis Haftka-George</b> (IM, associate PD): Michigan ACP Governor's Council, Membership Chair</li><li><b>Scott Kaatz</b> (hospitalist): Michigan ACP Governor's Council, past President of the Anticoagulation Forum and of the SHM Michigan Chapter</li><li><b>Anupama Nair</b> (IM): Michigan ACP Annual Meeting Program Co-Chair</li><li><b>David Willens</b> (IM): Michigan ACP Mentorship Award 2026, ACP Fellow</li><li><b>Matthew George</b> (hospitalist): ACP and SHM Fellow, Hospital Medicine Division Head</li><li><b>Danielle Heidemann</b> (IM): ACP Fellow, Michigan ACP 2025 and 2026 speaker</li><li><b>Rachel Karmally</b> (IM, associate PD): ACP Fellow, Michigan ACP 2025 speaker</li><li><b>Vanessa Robinson</b> (IM): Michigan ACP Laureate Award 2015, ACP Fellow</li></ul></details>
-  <p class="note">Disclaimer: not a complete list. Based on public sources, December 2026. Missing someone? Tell me.</p>
-</div></details>
 
 <style>
 .steps{list-style:none;margin:12px 0 0;padding:0}
@@ -281,27 +294,14 @@ nav a:hover{text-decoration:underline}
 .steps b{color:var(--navy)}
 @media(max-width:600px){.steps li{grid-template-columns:1fr}}
 </style>
-<details class="sec" id="hospitalist"><summary><h2>Becoming a hospitalist</h2></summary><div class="in">
-  <ul class="steps">
-    <li><b>Jul-Sep 2027</b><span>Update CV. Find hospitalist mentor and references.</span></li>
-    <li><b>Oct-Dec 2027</b><span>Apply and interview. If you need a visa, start earlier and talk to GME first.</span></li>
-    <li><b>Jan-Mar 2028</b><span>Review contract*, then sign. Apply for full license, start credentialing. Allow 3-5 months for both.</span></li>
-    <li><b>Apr-Jun 2028</b><span>Finish credentialing, DEA, insurance enrollment.</span></li>
-  </ul>
-  <div class="fund"><b>*Contract lawyer who gave us a lecture</b><br>Michelle D. Bayer<br>Joelson Rosenberg, PLC<br>30665 Northwestern Highway, Suite 200, Farmington Hills, MI 48334<br>Office: <a href="tel:+12486269966">248-626-9966</a><br>Email: <a href="mailto:mbayer@jrlawplc.com">mbayer@jrlawplc.com</a></div>
-  <h3>Michigan full license</h3>
-  <ul class="rl">
-    <li><b>MD/DO fee:</b> $375 for the license, plus $259.10 for the controlled substance license.</li>
-    <li><b>Sent directly to the state:</b> USMLE scores (FSMB) for MDs or COMLEX scores (NBOME) for DOs, postgraduate training form (our program), and medical school records or ECFMG certification for IMGs.</li>
-    <li><b>Trainings:</b> implicit bias (2 hours), human trafficking, and opioids for the controlled substance license.</li>
-    <li><b>Also:</b> criminal background check.</li>
-  </ul>
-  <h3>Links</h3>
-  <ul class="rl">
-    <li><a href="https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/medical/medical-doctor-licensing-guides-and-faqs/md-licensing-guide-and-faqs">Michigan MD license guide</a></li>
-    <li><a href="https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/osteo/osteopathic-medicine-and-surgery-licensing-guides-and-faqs/osteopathic-physician-licensing-guide-and-faqs">Michigan DO license guide</a></li>
-    <li><a href="https://hospitalmedicine.org/link/cc42ba55b55e4b2aba52fc6e99287a2a.aspx">Hospitalist career guide (Society of Hospital Medicine)</a></li>
-  </ul>
+<details class="sec" id="plan"><summary><h2>ABIM suggested study plan</h2></summary><div class="in">
+  <p>The exam falls in the first weeks of fellowship or your new job, so dedicated study has to happen in spring of PGY-3.</p>
+  <div class="plan">
+    <div><b>Jan-Apr 2028</b>UWorld first pass, 15-20 timed random questions a day.</div>
+    <div><b>May-Jun 2028</b>Try to have a dedicated 4-6 weeks of more studying.</div>
+    <div><b>Jul-Aug 2028</b>Light review, Board Basics, last self-assessment 2 weeks out.</div>
+  </div>
+  <p class="note">On the ITE: our program uses the 40th percentile as the cutoff. Below it, start UWorld early. Above the 70th percentile predicts passing.</p>
 </div></details>
 
 
