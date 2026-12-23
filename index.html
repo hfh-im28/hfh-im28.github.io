@@ -14,12 +14,12 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1230);--ink:light-dark(#1a1f3d,#e8ebf7);--navy:light-dark(#13216a,#9fb2ff);--blue:#3e8edb;--org:#e85a2a;--mint:#5ee3b5;--mute:light-dark(#5b6178,#a3a9c2);--line:light-dark(#e3e6ef,#252c55);--pale:light-dark(#eef4fc,#151c45)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Verdana,Geneva,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.6 Verdana,Geneva,sans-serif;overflow-x:clip}
 a{color:var(--blue)}
 .wrap{max-width:820px;margin:0 auto;padding:0 18px}
 h2{color:var(--navy);font-size:24px;margin:0 0 6px;padding-bottom:8px;border-bottom:4px solid var(--org);display:inline-block}
 h3{color:var(--navy);font-size:17px;margin:22px 0 6px}
-.sec{max-width:784px;width:calc(100% - 36px);margin:10px auto 0;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:6px;overflow:hidden}
+.sec{flex:none;max-width:784px;width:calc(100% - 36px);margin:10px auto 0;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:6px;overflow:hidden}
 .sec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 16px;background:var(--bg)}
 .sec>summary::-webkit-details-marker{display:none}
 .sec>summary h2{font-size:16px;margin:0;padding:0;border:0}
@@ -41,6 +41,8 @@ h3{color:var(--navy);font-size:17px;margin:22px 0 6px}
 header{background:var(--navy);color:#fff}
 :root{--hdr:light-dark(#13216a,#0a1040)}
 header{background:var(--hdr)}
+header,.hero,footer{flex:none}
+.wrap{width:100%}
 header .wrap{padding-top:16px;padding-bottom:8px}
 .logo{font-size:34px;font-weight:bold;letter-spacing:1px;margin:0;line-height:1.1}
 .logo span{color:var(--blue)}
@@ -323,10 +325,11 @@ nav a:hover{text-decoration:underline}
 </div></details>
 
 <style>
-footer{margin-top:40px;background:var(--hdr);color:#cfd6f5;font-size:13px}
+footer{margin-top:auto;background:var(--hdr);color:#cfd6f5;font-size:13px}
 footer .wrap{padding:20px 18px}
 footer a{color:#fff}
 </style>
+<div style="flex:none;height:30px"></div>
 <footer><div class="wrap">
   &copy; 2026 Made by Rachad Ghazal for HFH IM Class of 2028. Not an official Henry Ford Health page.
 </div></footer>
