@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#13216a">
 <title>IM28</title>
 <meta name="claude:search" content="A simple class website for an internal medicine residency class graduating in 2028. It lists key dates for fellowship applications, the in-training exam and the ABIM board exam, then the main board prep resources and links. Plain, text-first layout in navy, blue and orange with Verdana, like a hospital website kept as simple as a one-page personal site.">
 <style>
@@ -11,8 +13,7 @@
    PICTURE: the dated list itself, with the next deadline highlighted
    COLOUR and TYPE: HFH navy, bright blue, orange rule, mint buttons; Verdana throughout
    LAYOUT: one column, max 820px, sections divided by orange rules */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1230);--ink:light-dark(#1a1f3d,#e8ebf7);--navy:light-dark(#13216a,#9fb2ff);--blue:#3e8edb;--org:#e85a2a;--mint:#5ee3b5;--mute:light-dark(#5b6178,#a3a9c2);--line:light-dark(#e3e6ef,#252c55);--pale:light-dark(#eef4fc,#151c45)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:#fff;--ink:#1a1f3d;--navy:#13216a;--blue:#3e8edb;--org:#e85a2a;--mint:#5ee3b5;--mute:#5b6178;--line:#e3e6ef;--pale:#eef4fc}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.6 Verdana,Geneva,sans-serif;overflow-x:clip}
 a{color:var(--blue)}
@@ -25,7 +26,7 @@ h3{color:var(--navy);font-size:17px;margin:22px 0 6px}
 .sec>summary h2{font-size:16px;margin:0;padding:0;border:0}
 .sec>summary::after{content:"+";color:var(--org);font-size:22px;line-height:1;font-weight:bold}
 .sec[open]{border-left-color:var(--org)}
-.sec[open]>summary{background:light-dark(#dfebfa,#1f2858)}
+.sec[open]>summary{background:#dfebfa}
 .sec[open]>summary::after{content:"\2212"}
 @media(hover:hover){.sec:not([open])>summary:hover h2{text-decoration:underline}}
 .sec>summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
@@ -39,7 +40,7 @@ h3{color:var(--navy);font-size:17px;margin:22px 0 6px}
 
 <style>
 header{background:var(--navy);color:#fff}
-:root{--hdr:light-dark(#13216a,#0a1040)}
+:root{--hdr:#13216a}
 header{background:var(--hdr)}
 header,.hero,footer{flex:none}
 .wrap{width:100%}
