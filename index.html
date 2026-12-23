@@ -19,7 +19,18 @@ a{color:var(--blue)}
 .wrap{max-width:820px;margin:0 auto;padding:0 18px}
 h2{color:var(--navy);font-size:24px;margin:0 0 6px;padding-bottom:8px;border-bottom:4px solid var(--org);display:inline-block}
 h3{color:var(--navy);font-size:17px;margin:22px 0 6px}
-section{padding:34px 0 10px}
+.sec{max-width:784px;width:calc(100% - 36px);margin:10px auto 0;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:6px;overflow:hidden}
+.sec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 16px;background:var(--bg)}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary h2{font-size:16px;margin:0;padding:0;border:0}
+.sec>summary::after{content:"+";color:var(--org);font-size:22px;line-height:1;font-weight:bold}
+.sec[open]{border-left-color:var(--org)}
+.sec[open]>summary{background:light-dark(#dfebfa,#1f2858)}
+.sec[open]>summary::after{content:"\2212"}
+@media(hover:hover){.sec:not([open])>summary:hover h2{text-decoration:underline}}
+.sec>summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.in{padding:12px 16px 24px}
+.hero+style+.sec{margin-top:18px}
 .note{color:var(--mute);font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -30,21 +41,22 @@ section{padding:34px 0 10px}
 header{background:var(--navy);color:#fff}
 :root{--hdr:light-dark(#13216a,#0a1040)}
 header{background:var(--hdr)}
-header .wrap{padding-top:22px;padding-bottom:20px}
+header .wrap{padding-top:16px;padding-bottom:8px}
 .logo{font-size:34px;font-weight:bold;letter-spacing:1px;margin:0;line-height:1.1}
 .logo span{color:var(--blue)}
 .sub{margin:4px 0 0;font-size:14px;color:#cfd6f5}
-nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
-nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:bold}
+nav{display:flex;justify-content:space-between;gap:16px;margin-top:4px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:bold;padding:6px 0;flex:none}
 nav a:hover{text-decoration:underline}
 .hero{background:var(--blue);color:#fff}
-.hero .wrap{padding-top:16px;padding-bottom:16px;font-size:16px}
+.hero .wrap{padding-top:7px;padding-bottom:7px;font-size:14px}
 .hero b{font-size:inherit}
 </style>
 <header><div class="wrap">
   <p class="logo">IM<span>28</span></p>
   <p class="sub">Henry Ford Hospital Internal Medicine, Class of 2028</p>
-  <nav><a href="#dates">Dates</a><a href="#resources">Study resources</a><a href="#signals">Signals and fees</a><a href="#matched">Where we matched</a><a href="#connections">Connections</a><a href="#hospitalist">Hospitalists</a><a href="#plan">Study plan</a><a href="#links">Official links</a></nav>
+  <nav><a href="#dates">Dates</a><a href="#resources">Study</a><a href="#plan">Plan</a><a href="#signals">Signals</a><a href="#calc">Fees</a><a href="#matched">Matches</a><a href="#connections">Connections</a><a href="#hospitalist">Hospitalist</a><a href="#links">Links</a></nav>
 </div></header>
 <div class="hero"><div class="wrap" id="nextUp">Next up: loading dates.</div></div>
 
@@ -73,8 +85,7 @@ nav a:hover{text-decoration:underline}
 .dl li.next{background:var(--pale);box-shadow:inset 5px 0 0 var(--org)}
 @media(max-width:600px){.dl li{grid-template-columns:1fr}.dl .when{white-space:normal}}
 </style>
-<section id="dates"><div class="wrap">
-  <h2>Important dates</h2>
+<details class="sec" id="dates"><summary><h2>Dates</h2></summary><div class="in">
   <p class="note">Dates marked <span class="est">Estimate</span> are based on the official dates for the class ahead of us (2027 ERAS season, 2027 ABIM exam). Our dates are not posted yet. I'll update them when they are.</p>
   <div class="subs">
     <b style="display:block;margin-bottom:8px">Add dates to your phone calendar</b>
@@ -90,7 +101,7 @@ nav a:hover{text-decoration:underline}
     <button aria-pressed="false" data-f="Hospitalist">Hospitalist</button>
   </div>
   <ul class="dl" id="dateList"></ul>
-</div></section>
+</div></details>
 
 <style>
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
@@ -104,8 +115,7 @@ nav a:hover{text-decoration:underline}
 .fund{margin-top:16px;padding:14px 16px;background:var(--pale);border-left:5px solid var(--mint);font-size:14px}
 @media(max-width:760px){.cards{grid-template-columns:1fr}}
 </style>
-<section id="resources"><div class="wrap">
-  <h2>Study resources</h2>
+<details class="sec" id="resources"><summary><h2>Study resources</h2></summary><div class="in">
   <h3>Holy Grail</h3>
   <div class="cards">
     <div class="card">
@@ -138,14 +148,6 @@ nav a:hover{text-decoration:underline}
     </div>
   </div>
   <div class="fund"><b>Pay with education fund</b> ($1,500 per year for education and development, covers UWorld and MKSAP).</div>
-</div></section>
-
-<style>
-.rl{list-style:none;padding:0;margin:8px 0 0}
-.rl li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.rl a{font-weight:bold}
-</style>
-<section id="more" style="padding-top:0"><div class="wrap">
   <h3>Free for us</h3>
   <ul class="rl">
     <li><a href="https://henryford.libguides.com/boardreview/im">Sladen Library board review</a>: BoardVitals (1,650+ questions) and 1,281 Harrison's self-assessment questions. Register with your HFH email.</li>
@@ -167,7 +169,22 @@ nav a:hover{text-decoration:underline}
     <li><a href="https://www.amboss.com/us/board-review/internal-medicine">AMBOSS ABIM (includes NEJM Knowledge+)</a>: second question bank with library, study plans and Anki integration. $298 (1 month Qbank), $378 (6 months) or $448 (12 months), billed annually. 5-day free trial.</li>
     <li><a href="https://www.clevelandclinicmeded.com/live/courses/goirim/">Cleveland Clinic IM board review</a>: the best-value course. Resident pricing with a letter from the program director.</li>
   </ul>
-</div></section>
+</div></details>
+<details class="sec" id="plan"><summary><h2>Suggested study plan</h2></summary><div class="in">
+  <p>The exam falls in the first weeks of fellowship or your new job, so dedicated study has to happen in spring of PGY-3.</p>
+  <div class="plan">
+    <div><b>Jan-Apr 2028</b>UWorld first pass, 15-20 timed random questions a day.</div>
+    <div><b>May-Jun 2028</b>Try to have a dedicated 4-6 weeks of more studying.</div>
+    <div><b>Jul-Aug 2028</b>Light review, Board Basics, last self-assessment 2 weeks out.</div>
+  </div>
+  <p class="note">On the ITE: our program uses the 40th percentile as the cutoff. Below it, start UWorld early. Above the 70th percentile predicts passing.</p>
+</div></details>
+
+<style>
+.rl{list-style:none;padding:0;margin:8px 0 0}
+.rl li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rl a{font-weight:bold}
+</style>
 
 <style>
 .plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:14px;border:1px solid var(--line)}
@@ -191,14 +208,12 @@ nav a:hover{text-decoration:underline}
 .sig td{padding:8px 0;border-bottom:1px solid var(--line)}
 .sig td:last-child,.sig th:last-child{text-align:right;white-space:nowrap;font-weight:bold}
 </style>
-<section id="signals"><div class="wrap">
-  <h2>Signals per specialty</h2>
+<details class="sec" id="signals"><summary><h2>Signals per specialty</h2></summary><div class="in">
   <table class="sig"><thead><tr><th>Fellowship</th><th>Signals</th></tr></thead><tbody><tr><td>Cardiology</td><td>20</td></tr><tr><td>Hematology &amp; Oncology</td><td>5 gold + 15 silver</td></tr><tr><td>Gastroenterology</td><td>5 gold + 10 silver</td></tr><tr><td>Pulmonary &amp; Critical Care</td><td>15</td></tr><tr><td>Critical Care</td><td>10</td></tr><tr><td>Rheumatology</td><td>7</td></tr><tr><td>Allergy &amp; Immunology</td><td>5</td></tr><tr><td>Endocrinology</td><td>5</td></tr><tr><td>Hospice &amp; Palliative Medicine</td><td>5</td></tr><tr><td>Sleep Medicine</td><td>4</td></tr><tr><td>Pulmonary only</td><td>2</td></tr></tbody></table>
   <p class="note"><span class="est" style="font-size:inherit">Last cycle</span> 2027 ERAS season numbers. Ours can change. If a specialty is not here, it was not on the AAMC signals list. <a href="https://students-residents.aamc.org/applying-residencies-eras/program-signaling-2027-myeras-application-season">Check AAMC</a></p>
-</div></section>
+</div></details>
 
-<section id="calc"><div class="wrap">
-  <h2>Fellowship fee calculator</h2>
+<details class="sec" id="calc"><summary><h2>Fellowship fee calculator</h2></summary><div class="in">
   <p class="note">Based on 2027 ERAS fees. Tax is added on top based on your billing address. NRMP charges its own Match registration fee separately.</p>
   <div class="calc">
     <label for="np">Number of programs</label>
@@ -209,7 +224,7 @@ nav a:hover{text-decoration:underline}
     <div class="total" id="tot">$0</div>
     <table class="brk" id="brk"></table>
   </div>
-</div></section>
+</div></details>
 
 <style>
 .yrs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
@@ -222,13 +237,12 @@ nav a:hover{text-decoration:underline}
 .spec li span:last-child{color:var(--mute)}
 @media(max-width:600px){.spec li{grid-template-columns:1fr;gap:0}}
 </style>
-<section id="matched"><div class="wrap">
-  <h2>Where we matched</h2>
+<details class="sec" id="matched"><summary><h2>Where we matched</h2></summary><div class="in">
   <p class="note">HFH IM residents' fellowship matches over the last four years, from the program's posts.</p>
   <div class="yrs" id="yrs" role="group" aria-label="Match year"></div>
   <p id="ysum" style="font-weight:bold;margin:10px 0 0"></p>
   <div id="mlist"></div>
-</div></section>
+</div></details>
 
 <style>
 .att{border-bottom:1px solid var(--line);font-size:14px}
@@ -240,8 +254,7 @@ nav a:hover{text-decoration:underline}
 .att ul{list-style:none;margin:0 0 14px;padding:4px 0 4px 16px;border-left:4px solid var(--blue)}
 .att li{padding:5px 0}
 </style>
-<section id="connections"><div class="wrap">
-  <h2>Attendings with society roles</h2>
+<details class="sec" id="connections"><summary><h2>Attendings with society roles</h2></summary><div class="in">
   <p>HFH attendings with society roles. Tap a specialty to see names.</p>
   <details class="att"><summary><b>Cardiology</b> <span>PD: Bobak Rabbani</span></summary><ul><li><b>Khaldoon Alaswad</b> (interventional): ACC and SCAI Fellow, cath lab director</li><li><b>Jennifer Cowger</b> (heart failure): HFSA Devices Committee, ACC Michigan heart failure representative</li><li><b>Karthik Ananth</b> (imaging): ACC Michigan Chapter Governor/President, 2022-2025</li><li><b>Babar Basir</b> (interventional): ACC Michigan Chapter district representative</li><li><b>Celeste Williams</b> (cardiology): ACC Michigan Chapter Quality Committee Chair, AHA Heart of Detroit Chair</li><li><b>Pedro Villablanca</b> (structural): SCAI 2027 Fellows Summit Chair</li><li><b>Herbert Aronow</b> (interventional, vascular): SCAI Secretary, past President of the Society for Vascular Medicine</li><li><b>David Lanfear</b> (heart failure): ACC Accreditation Oversight Committee, HFSA Audit Committee, past HFSA Board of Directors</li><li><b>Vikas Aggarwal</b> (interventional, PE and CTEPH): SCAI Fellow, Chair of the SCAI/SVM/PERT statement on balloon pulmonary angioplasty</li><li><b>James McCord</b> (general cardiology): ACC 2022 chest pain pathway writing committee, past Society of Chest Pain Centers trustee</li><li><b>Gillian Grafton</b> (heart failure, critical care): HFSA consensus statement co-author, CICU director, critical care cardiology PD</li><li><b>James Lee</b> (structural imaging): Fellow of ACC, ASE and SCCT, SCCT training guideline co-author, structural imaging PD</li><li><b>Pedro Engel Gonzalez</b> (structural): ACC and SCAI Fellow, SCAI journal (JSCAI) Editorial Fellow</li><li><b>Brittany Fuller</b> (interventional): Fellow of ACC, SCAI and ASE</li><li><b>Gerald Koenig</b> (interventional): ACC and SCAI Fellow</li><li><b>Madhulata Reddy</b> (cardio-oncology): ACC Fellow, certified by the International Cardio-Oncology Society</li><li><b>Bryan Zweig</b> (imaging, associate PD): ACC Fellow</li><li><b>Henry Kim</b> (cardiology): ACC Fellow, Division Head</li><li><b>Tiberio Frisoli</b> (structural): ACC Fellow, structural heart medical director</li><li><b>Brian O'Neill</b> (structural): ACC Fellow</li><li><b>Michael Hudson</b> (general cardiology): ACC Fellow</li><li><b>John Dawdy</b> (imaging): ACC Fellow</li><li><b>Georgi Fram</b> (structural imaging): ACC Fellow</li></ul></details>
   <details class="att"><summary><b>Gastroenterology</b> <span>PD: Reena Salgia</span></summary><ul><li><b>Kimberly Brown</b> (hepatology): AASLD Foundation Board Chair, past AASLD Secretary, past Treasurer of the American Society of Transplantation</li><li><b>Reena Salgia</b> (hepatology): AASLD Fellow, ACG guideline co-author</li><li><b>Sumit Singla</b> (advanced endoscopy): ASGE Fellow</li><li><b>Anas Kutait</b> (GI, associate PD): AGA and ACG Fellow</li><li><b>Cyrus Piraka</b> (advanced endoscopy): ASGE Fellow</li><li><b>Syed-Mohammed Jafri</b> (transplant hepatology, associate PD): AASLD 2026 meeting speaker</li><li><b>Jason Schairer</b> (IBD, associate PD): ACG FDA Related Matters Committee, Crohn's &amp; Colitis Foundation Michigan medical committee</li><li><b>Jessica Mellinger</b> (hepatology, alcohol-related liver disease): AASLD 2025 and 2026 meeting speaker, Global NASH Council member</li><li><b>Stuart Gordon</b> (hepatology): AASLD Fellow, Global NASH Council member</li><li><b>Humberto Gonzalez</b> (hepatology): AASLD Fellow</li><li><b>Mazen Elatrache</b> (advanced endoscopy): ASGE and AGA Fellow</li><li><b>Eva Alsheik</b> (motility): Michigan GI Society 2024 meeting course director</li><li><b>Yakir Muszkat</b> (gastroenterology): ACG member</li></ul></details>
@@ -257,7 +270,7 @@ nav a:hover{text-decoration:underline}
   <details class="att"><summary><b>Hospice &amp; Palliative Medicine</b> <span>PD: Karishma Ellis</span></summary><ul><li><b>Kristen Chasteen</b> (palliative medicine): AAHPM Fellow, Division Head</li></ul></details>
   <details class="att"><summary><b>Internal Medicine</b> <span>PD: Odaliz Abreu-Lanfranco</span></summary><ul><li><b>Odaliz Abreu-Lanfranco</b> (residency PD): Michigan ACP Program Directors Committee Chair</li><li><b>Eric Scher</b> (IM): Michigan ACP Treasurer, Master of the ACP</li><li><b>Alexis Haftka-George</b> (IM, associate PD): Michigan ACP Governor's Council, Membership Chair</li><li><b>Scott Kaatz</b> (hospitalist): Michigan ACP Governor's Council, past President of the Anticoagulation Forum and of the SHM Michigan Chapter</li><li><b>Anupama Nair</b> (IM): Michigan ACP Annual Meeting Program Co-Chair</li><li><b>David Willens</b> (IM): Michigan ACP Mentorship Award 2026, ACP Fellow</li><li><b>Matthew George</b> (hospitalist): ACP and SHM Fellow, Hospital Medicine Division Head</li><li><b>Danielle Heidemann</b> (IM): ACP Fellow, Michigan ACP 2025 and 2026 speaker</li><li><b>Rachel Karmally</b> (IM, associate PD): ACP Fellow, Michigan ACP 2025 speaker</li><li><b>Vanessa Robinson</b> (IM): Michigan ACP Laureate Award 2015, ACP Fellow</li></ul></details>
   <p class="note">Disclaimer: not a complete list. Based on public sources, December 2026. Missing someone? Tell me.</p>
-</div></section>
+</div></details>
 
 <style>
 .steps{list-style:none;margin:12px 0 0;padding:0}
@@ -265,8 +278,7 @@ nav a:hover{text-decoration:underline}
 .steps b{color:var(--navy)}
 @media(max-width:600px){.steps li{grid-template-columns:1fr}}
 </style>
-<section id="hospitalist"><div class="wrap">
-  <h2>Going hospitalist</h2>
+<details class="sec" id="hospitalist"><summary><h2>Becoming a hospitalist</h2></summary><div class="in">
   <ul class="steps">
     <li><b>Jul-Sep 2027</b><span>Update CV. Find hospitalist mentor and references.</span></li>
     <li><b>Oct-Dec 2027</b><span>Apply and interview. If you need a visa, start earlier and talk to GME first.</span></li>
@@ -287,21 +299,10 @@ nav a:hover{text-decoration:underline}
     <li><a href="https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/osteo/osteopathic-medicine-and-surgery-licensing-guides-and-faqs/osteopathic-physician-licensing-guide-and-faqs">Michigan DO license guide</a></li>
     <li><a href="https://hospitalmedicine.org/link/cc42ba55b55e4b2aba52fc6e99287a2a.aspx">Hospitalist career guide (Society of Hospital Medicine)</a></li>
   </ul>
-</div></section>
+</div></details>
 
-<section id="plan"><div class="wrap">
-  <h2>Simple study plan</h2>
-  <p>The exam falls in the first weeks of fellowship or your new job, so dedicated study has to happen in spring of PGY-3.</p>
-  <div class="plan">
-    <div><b>Jan-Apr 2028</b>UWorld first pass, 15-20 timed random questions a day.</div>
-    <div><b>May-Jun 2028</b>Try to have a dedicated 4-6 weeks of more studying.</div>
-    <div><b>Jul-Aug 2028</b>Light review, Board Basics, last self-assessment 2 weeks out.</div>
-  </div>
-  <p class="note">On the ITE: our program uses the 40th percentile as the cutoff. Below it, start UWorld early. Above the 70th percentile predicts passing.</p>
-</div></section>
 
-<section id="links"><div class="wrap">
-  <h2>Official links</h2>
+<details class="sec" id="links"><summary><h2>Official links</h2></summary><div class="in">
   <h3>Fellowship</h3>
   <ul class="rl">
     <li><a href="https://students-residents.aamc.org/eras-tools-and-worksheets-fellowship-applicants/2027-eras-fellowship-application-timeline">ERAS fellowship timeline</a>: official dates. Currently shows the class ahead of us.</li>
@@ -319,7 +320,7 @@ nav a:hover{text-decoration:underline}
     <li><a href="https://www.abim.org/about/abim-exams/blueprints/">ABIM exam blueprints</a>: cardiology is the biggest section at 14%.</li>
     <li><a href="https://www.acponline.org/imite">ACP IM-ITE page</a></li>
   </ul>
-</div></section>
+</div></details>
 
 <style>
 footer{margin-top:40px;background:var(--hdr);color:#cfd6f5;font-size:13px}
@@ -403,6 +404,9 @@ function showY(y){
 yrs.innerHTML=Object.keys(MD).sort().reverse().map(y=>`<button data-y="${y}" aria-pressed="false">${y}</button>`).join("");
 yrs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)showY(b.dataset.y)});
 showY("2026");
+const go=h=>{const e=/^#[a-z]+$/.test(h)&&document.querySelector("details.sec"+h);if(e){e.open=true;e.scrollIntoView()}};
+document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>go(a.getAttribute("href"))));
+addEventListener("hashchange",()=>go(location.hash));go(location.hash);
 }
 </script>
 </body>
